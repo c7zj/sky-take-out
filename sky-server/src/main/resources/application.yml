@@ -3,7 +3,8 @@ server:
 
 spring:
   profiles:
-    active: dev
+    # local 放在后面，会覆盖 dev 中的同名配置；application-local.yml 未提交到仓库
+    active: dev,local
   main:
     allow-circular-references: true
   datasource:

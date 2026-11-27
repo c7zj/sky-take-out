@@ -29,17 +29,20 @@ sky-take-out
 
 ## 启动前准备
 
-1. 导入课程资料中的数据库脚本（`sky_take_out.sql`），创建 `sky_take_out` 库。
-2. 启动 MySQL 和 Redis。
-3. 按本机实际情况修改 `sky-server/src/main/resources/application-dev.yml`：
-   - MySQL：`sky.datasource.username` / `password`
-   - Redis：`sky.redis.password`（课程默认 123456，无密码则留空）
+1. 创建 `sky_take_out` 库（`utf8mb4`）；课程脚本仅作参考，校园预约自取业务表后续自行设计。
+2. 启动 MySQL（Redis 暂未安装，涉及缓存的功能再启动）。
+3. 本机私有配置写在 `sky-server/src/main/resources/application-local.yml`（已在 `.gitignore` 中，不会提交）：
+   - MySQL：`sky.datasource.password`
+   - Redis：`sky.redis.password`（无密码则留空）
+   该文件在 `dev` 之后加载，会覆盖 `application-dev.yml` 中的同名配置。
 4. 在项目根目录执行：
 
 ```bash
 mvn clean package -DskipTests
 # 或直接运行 com.sky.SkyApplication
 ```
+
+管理端登录联调前，先执行 `sql/employee.sql` 建员工表并插入测试账号（`admin / 123456`）。
 
 接口文档（Knife4j）地址：启动后访问 `http://localhost:8080/doc.html`。
 
