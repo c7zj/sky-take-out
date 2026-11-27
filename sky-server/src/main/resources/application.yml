@@ -1,0 +1,49 @@
+server:
+  port: 8080
+
+spring:
+  profiles:
+    active: dev
+  main:
+    allow-circular-references: true
+  datasource:
+    druid:
+      driver-class-name: ${sky.datasource.driver-class-name}
+      url: jdbc:mysql://${sky.datasource.host}:${sky.datasource.port}/${sky.datasource.database}?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
+      username: ${sky.datasource.username}
+      password: ${sky.datasource.password}
+  redis:
+    host: ${sky.redis.host}
+    port: ${sky.redis.port}
+    password: ${sky.redis.password}
+    database: ${sky.redis.database}
+  mvc:
+    pathmatch:
+      # knife4j（springfox）在 Spring Boot 2.6+ 下需要此配置
+      matching-strategy: ant_path_matcher
+
+mybatis:
+  # mapper 映射文件位置
+  mapper-locations: classpath:mapper/*.xml
+  # 实体类所在包，用于类型别名
+  type-aliases-package: com.sky.entity
+  configuration:
+    # 开启下划线到驼峰命名映射
+    map-underscore-to-camel-case: true
+
+logging:
+  level:
+    com.sky.mapper: debug
+    com.sky.service: debug
+    com.sky.controller: debug
+
+sky:
+  jwt:
+    # 管理端令牌配置
+    admin-secret-key: itcast
+    admin-ttl: 7200000
+    admin-token-name: token
+    # 用户端令牌配置
+    user-secret-key: itheima
+    user-ttl: 7200000
+    user-token-name: authentication
