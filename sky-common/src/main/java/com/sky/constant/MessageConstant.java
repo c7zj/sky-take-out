@@ -42,6 +42,12 @@ public class MessageConstant {
     public static final String DISH_BE_RELATED_BY_SETMEAL = "当前菜品关联了套餐,不能删除";
     public static final String CATEGORY_BE_RELATED_BY_SETMEAL = "当前分类关联了套餐,不能删除";
     public static final String CATEGORY_BE_RELATED_BY_DISH = "当前分类关联了菜品,不能删除";
+    public static final String CATEGORY_NOT_FOUND = "分类不存在";
+    public static final String CATEGORY_NAME_EXISTS = "分类名称已存在";
+    public static final String CATEGORY_ID_REQUIRED = "分类id不能为空";
+    public static final String INVALID_CATEGORY_TYPE = "分类类型错误";
+    public static final String INVALID_CATEGORY_NAME = "分类名称不能为空且不超过32个字符";
+    public static final String INVALID_SORT = "排序值不能小于0";
     public static final String SHOPPING_CART_IS_NULL = "购物车数据为空，不能下单";
     public static final String ADDRESS_BOOK_IS_NULL = "用户地址为空，不能下单";
     public static final String LOGIN_FAILED_BY_PASSWORD = "登录失败，密码错误";

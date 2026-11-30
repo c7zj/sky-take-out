@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  分类 Mapper 的 SQL 映射文件。
+
+  作用：
+  1. pageQuery：分类分页查询。name 非空时按名称模糊匹配，type 非空时按类型过滤；
+     排序 sort asc, create_time desc, id desc，保证排序值小的在前且分页稳定。
+  2. update：动态更新，只更新非空字段，避免 null 覆盖状态、类型等未传字段。
+  3. list：查询启用中的分类，供菜品 / 套餐表单下拉框使用；
+     type 为空时返回所有启用分类，非空时只返回指定类型。
+
+  约定：
+  - namespace 必须是 com.sky.mapper.CategoryMapper；
+  - resultType 使用 Category，下划线转驼峰已全局开启；
+  - PageHelper.startPage 必须在调用 pageQuery 之前执行。
+-->
+<mapper namespace="com.sky.mapper.CategoryMapper">
+
+    <!-- 分类分页查询：支持名称模糊查询和类型过滤 -->
+    <select id="pageQuery" resultType="com.sky.entity.Category">
+        select id, type, name, sort, status, create_time, update_time, create_user, update_user
+        from category
+        <where>
+            <if test="name != null and name != ''">
+                and name like concat('%', #{name}, '%')
+            </if>
+            <if test="type != null">
+                and type = #{type}
+            </if>
+        </where>
+        order by sort asc, create_time desc, id desc
+    </select>
+
+    <!-- 动态更新：只更新非空字段 -->
+    <update id="update" parameterType="com.sky.entity.Category">
+        update category
+        <set>
+            <if test="type != null">type = #{type},</if>
+            <if test="name != null">name = #{name},</if>
+            <if test="sort != null">sort = #{sort},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateUser != null">update_user = #{updateUser},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <!-- 按类型查询启用中的分类，type 为空时查全部 -->
+    <select id="list" resultType="com.sky.entity.Category">
+        select id, type, name, sort, status, create_time, update_time, create_user, update_user
+        from category
+        where status = 1
+        <if test="type != null">
+            and type = #{type}
+        </if>
+        order by sort asc, create_time desc, id desc
+    </select>
+
+</mapper>
