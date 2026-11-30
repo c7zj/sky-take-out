@@ -22,7 +22,19 @@ import springfox.documentation.spring.web.plugins.Docket;
 import java.util.List;
 
 /**
- * Web 层配置：接口文档、消息转换器、JWT 拦截器
+ * Web 层配置。
+ *
+ * <p>作用：继承 WebMvcConfigurationSupport，集中配置 MVC 相关组件：</p>
+ * <ul>
+ *   <li>JWT 拦截器：/admin/** 和管理端登录放行规则、/user/** 和用户端登录/店铺状态放行规则；</li>
+ *   <li>消息转换器：使用 JacksonObjectMapper 统一日期时间格式；</li>
+ *   <li>静态资源：Knife4j 接口文档页面；</li>
+ *   <li>Swagger 分组：管理端和用户端各一个 Docket。</li>
+ * </ul>
+ *
+ * <p>注意：拦截器的 excludePathPatterns 必须与真实接口路径一致。
+ * 前端 /api/employee/login 经 nginx 改写后是 /admin/employee/login，
+ * 所以这里放行的是后者。</p>
  */
 @Configuration
 @Slf4j

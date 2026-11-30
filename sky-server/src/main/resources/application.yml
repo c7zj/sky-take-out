@@ -1,3 +1,15 @@
+# =============================================================================
+# 应用主配置。
+#
+# 作用：
+#   1. 指定服务端口和激活的 profile（dev + local，local 后加载并覆盖 dev）；
+#   2. 配置 Druid 数据源、Redis、MyBatis、日志级别和 JWT 参数；
+#   3. 具体环境值放在 application-dev.yml / application-local.yml 中。
+#
+# 注意：
+#   - application-local.yml 存放本机私有配置，已被 .gitignore 忽略，不要提交；
+#   - knife4j（springfox）在 Spring Boot 2.6+ 下必须使用 ant_path_matcher。
+# =============================================================================
 server:
   port: 8080
 

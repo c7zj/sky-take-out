@@ -1,15 +1,38 @@
 package com.sky.constant;
 
 /**
- * 信息提示常量
+ * 业务提示信息常量。
+ *
+ * <p>作用：集中管理返回给前端的中文提示，避免提示语散落在 Controller / Service 中，
+ * 后续统一修改文案时只需要改这一处。</p>
+ *
+ * <p>使用方式：Service 层校验失败时抛出 {@code BaseException(MessageConstant.XXX)}，
+ * 由 GlobalExceptionHandler 统一包装成 {@code Result.error(msg)} 返回前端。</p>
+ *
+ * <p>注意：这里只存放“给用户看的提示语”；启用/禁用等业务状态值放在
+ * StatusConstant，前端不要依赖具体文案做逻辑判断。</p>
  */
 public class MessageConstant {
 
     public static final String PASSWORD_ERROR = "密码错误";
+    public static final String OLD_PASSWORD_REQUIRED = "请输入原始密码";
+    public static final String OLD_PASSWORD_ERROR = "原始密码错误";
+    public static final String NEW_PASSWORD_INVALID = "新密码需为6-20位字母或数字";
+    public static final String PASSWORD_NOT_MATCH = "两次输入的密码不一致";
     public static final String ACCOUNT_NOT_FOUND = "账号不存在";
     public static final String ACCOUNT_LOCKED = "账号被锁定";
     public static final String ALREADY_EXISTS = "已存在";
     public static final String UNKNOWN_ERROR = "未知错误";
+    public static final String EMPLOYEE_NOT_FOUND = "员工不存在";
+    public static final String USERNAME_EXISTS = "用户名已存在";
+    public static final String CANNOT_DISABLE_SELF = "不能禁用当前登录账号";
+    public static final String EMPLOYEE_ID_REQUIRED = "员工id不能为空";
+    public static final String INVALID_USERNAME = "登录账号需为4-20位字母、数字或下划线";
+    public static final String INVALID_NAME = "员工姓名需为2-20个字符";
+    public static final String INVALID_PHONE = "手机号格式不正确";
+    public static final String INVALID_SEX = "性别参数错误";
+    public static final String INVALID_ID_NUMBER = "身份证号格式不正确";
+    public static final String INVALID_STATUS = "状态参数错误";
     public static final String USER_NOT_LOGIN = "用户未登录";
     public static final String LOGIN_FAILED = "登录失败";
     public static final String UPLOAD_FAILED = "文件上传失败";

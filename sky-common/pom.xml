@@ -1,4 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  sky-common 公共模块。
+
+  作用：存放与具体业务无关的通用代码，供 sky-server 依赖，包括：
+  - 常量（MessageConstant / StatusConstant / JwtClaimsConstant）；
+  - 统一返回（Result / PageResult）；
+  - 业务异常体系（BaseException 及其子类）；
+  - JWT 工具与配置属性；
+  - Jackson 日期转换器、ThreadLocal 上下文。
+
+  说明：该模块不包含 Controller / Service，也不直接启动。
+-->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>

@@ -1,4 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  sky-pojo 数据模型模块。
+
+  作用：存放接口和数据库之间的数据载体，被 sky-server 依赖：
+  - entity：与数据库表一一对应；
+  - dto：Controller 接收的请求参数；
+  - vo：Controller 返回给前端的数据。
+
+  约定：
+  - 实体类可以包含 password 等数据库字段，但 VO 中不能返回；
+  - 依赖 Lombok 简化 getter / setter，依赖 swagger-annotations 生成接口文档字段说明。
+-->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>

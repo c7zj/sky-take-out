@@ -5,7 +5,21 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
 /**
- * JWT 配置属性，对应 application.yml 中的 sky.jwt
+ * JWT 配置属性。
+ *
+ * <p>作用：通过 @ConfigurationProperties 绑定 application.yml 中 sky.jwt 前缀的配置，
+ * 把管理端 / 用户端的签名密钥、过期时间和请求头名称注入为 Java 属性。
+ * 登录签发令牌和拦截器校验令牌都从这里取值，避免硬编码。</p>
+ *
+ * <p>字段分组：
+ * <ul>
+ *   <li>adminSecretKey / adminTtl / adminTokenName：管理端；</li>
+ *   <li>userSecretKey / userTtl / userTokenName：用户端。</li>
+ * </ul>
+ * </p>
+ *
+ * <p>注意：密钥属于敏感配置，生产环境应放在环境变量或私有配置文件中，
+ * 不要提交到公开仓库。</p>
  */
 @Component
 @ConfigurationProperties(prefix = "sky.jwt")

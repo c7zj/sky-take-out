@@ -16,7 +16,22 @@ import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 
 /**
- * 统一 Java 日期时间类型与 JSON 之间的转换格式
+ * 全局 JSON 日期时间转换器。
+ *
+ * <p>作用：统一后端 LocalDate / LocalDateTime / LocalTime 与 JSON 字符串之间的格式。
+ * 在 WebMvcConfiguration 中被注册为 MappingJackson2HttpMessageConverter 的
+ * ObjectMapper，所有 Controller 的请求和响应都会使用这里的规则。</p>
+ *
+ * <ul>
+ *   <li>LocalDateTime：yyyy-MM-dd HH:mm（例如 2026-11-30 10:30）</li>
+ *   <li>LocalDate：yyyy-MM-dd</li>
+ *   <li>LocalTime：HH:mm:ss</li>
+ * </ul>
+ *
+ * <p>另外关闭了“遇到未知字段报错”，前端多传字段时不会导致反序列化失败。</p>
+ *
+ * <p>注意：如果前端需要秒级时间或 ISO 格式，应修改这里的 formatter，
+ * 不要在单个实体上重复加 @JsonFormat，以免出现多套格式。</p>
  */
 public class JacksonObjectMapper extends ObjectMapper {
 

@@ -15,7 +15,20 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 /**
- * 管理端 JWT 校验拦截器
+ * 管理端 JWT 校验拦截器。
+ *
+ * <p>作用：拦截 /admin/** 请求（登录接口除外），从请求头 token 中解析 JWT，
+ * 校验签名和有效期，并把员工 id 写入 BaseContext，供 Service 和 AutoFillAspect 使用。</p>
+ *
+ * <p>流程：判断 HandlerMethod -> 取 token -> parseJWT -> 取 empId -> 放行。
+ * 任一步失败返回 HTTP 401，前端收到后跳转登录页。</p>
+ *
+ * <p>注意：
+ * <ul>
+ *   <li>afterCompletion 必须清理 ThreadLocal，避免线程复用串数据；</li>
+ *   <li>当前实现会打印完整 token，生产环境建议只打印用户 id 或脱敏令牌。</li>
+ * </ul>
+ * </p>
  */
 @Component
 @Slf4j

@@ -1,4 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  sky-server 服务端模块（可运行）。
+
+  作用：包含启动类、Controller、Service、Mapper、配置类、拦截器和切面，
+  依赖 sky-common 与 sky-pojo，最终由 spring-boot-maven-plugin 打包成可执行 jar。
+
+  关键依赖：
+  - spring-boot-starter-web：Web MVC；
+  - spring-boot-starter-aop / aspectjweaver：公共字段自动填充切面；
+  - mybatis-spring-boot-starter + mysql + druid：数据访问；
+  - pagehelper：分页；
+  - knife4j：接口文档；
+  - spring-boot-starter-data-redis：后续缓存 / 店铺状态使用；
+  - poi：Excel 报表导出（后续章节）。
+-->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
@@ -28,6 +43,17 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- 自定义注解 AutoFill + 切面填充公共字段 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-aop</artifactId>
+        </dependency>
+        <!-- IDE 离线模式下传递依赖可能解析不到，显式声明切面运行时依赖 -->
+        <dependency>
+            <groupId>org.aspectj</groupId>
+            <artifactId>aspectjweaver</artifactId>
         </dependency>
 
         <dependency>

@@ -1,4 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  校园预约自取外卖系统 - Maven 父工程（聚合 + 统一版本管理）。
+
+  模块划分：
+  - sky-common：常量、工具类、统一返回、异常、JWT 等公共代码；
+  - sky-pojo：entity / dto / vo 数据模型；
+  - sky-server：Controller / Service / Mapper / 配置与切面，是真正运行的模块。
+
+  说明：
+  - 继承 spring-boot-starter-parent，统一 Spring Boot 版本为 2.7.3；
+  - 第三方依赖版本集中写在 properties 中，子模块直接引用属性，避免版本冲突；
+  - packaging 为 pom，本身不产出可执行代码。
+-->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>

@@ -4,37 +4,75 @@ import com.sky.constant.MessageConstant;
 import com.sky.exception.BaseException;
 import com.sky.result.Result;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.sql.SQLIntegrityConstraintViolationException;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
- * 全局异常处理器：把业务异常和数据库约束异常转成统一的 Result 返回
+ * 全局异常处理器。
+ *
+ * <p>作用：把 Service 主动抛出的业务异常和数据库约束异常统一转换成 Result，
+ * 避免异常堆栈直接返回前端，也避免每个 Controller 重复写 try-catch。</p>
+ *
+ * <p>处理范围：
+ * <ol>
+ *   <li>BaseException：业务校验失败，返回 ex.getMessage()；</li>
+ *   <li>SQLIntegrityConstraintViolationException / DuplicateKeyException：
+ *       唯一索引冲突（如用户名重复），从 “Duplicate entry 'xxx'” 中提取冲突值，
+ *       返回 “xxx已存在”；</li>
+ *   <li>其他未处理异常仍交给 Spring Boot 默认机制。</li>
+ * </ol>
+ * </p>
+ *
+ * <p>注意：业务异常仍返回 HTTP 200，前端靠 code = 0 判断失败；
+ * 只有未登录 / 令牌失效才是 HTTP 401。</p>
  */
 @RestControllerAdvice
 @Slf4j
 public class GlobalExceptionHandler {
 
+    /** 匹配 "Duplicate entry 'admin' for key ..." 中的冲突值 */
+    private static final Pattern DUPLICATE_ENTRY_PATTERN = Pattern.compile("Duplicate entry '([^']+)'");
+
     /**
      * 业务异常：Service 层主动 throw new BaseException("...") 时走这里
      */
-    @ExceptionHandler
+    @ExceptionHandler(BaseException.class)
     public Result<String> exceptionHandler(BaseException ex) {
         log.error("业务异常：{}", ex.getMessage());
         return Result.error(ex.getMessage());
     }
 
     /**
-     * 数据库唯一约束冲突，例如用户名重复
+     * 数据库唯一约束冲突（JDBC 原始异常）
      */
-    @ExceptionHandler
+    @ExceptionHandler(SQLIntegrityConstraintViolationException.class)
     public Result<String> exceptionHandler(SQLIntegrityConstraintViolationException ex) {
-        String message = ex.getMessage();
-        log.error("SQL 异常：{}", message);
+        return duplicateKeyResult(ex.getMessage());
+    }
+
+    /**
+     * 数据库唯一约束冲突（Spring 翻译后的异常）
+     * <p>
+     * MyBatis-Spring 通常会把 SQLIntegrityConstraintViolationException 包装成
+     * DuplicateKeyException，所以两个都要接住。
+     */
+    @ExceptionHandler(DuplicateKeyException.class)
+    public Result<String> exceptionHandler(DuplicateKeyException ex) {
+        return duplicateKeyResult(ex.getMostSpecificCause().getMessage());
+    }
+
+    private Result<String> duplicateKeyResult(String message) {
+        log.error("唯一约束冲突：{}", message);
         if (message != null && message.contains("Duplicate entry")) {
-            String[] split = message.split(" ");
-            return Result.error(split[2] + MessageConstant.ALREADY_EXISTS);
+            Matcher matcher = DUPLICATE_ENTRY_PATTERN.matcher(message);
+            if (matcher.find()) {
+                return Result.error(matcher.group(1) + MessageConstant.ALREADY_EXISTS);
+            }
         }
         return Result.error(MessageConstant.UNKNOWN_ERROR);
     }

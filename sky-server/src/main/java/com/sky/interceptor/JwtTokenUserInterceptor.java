@@ -15,7 +15,20 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 /**
- * 用户端 JWT 校验拦截器
+ * 用户端 JWT 校验拦截器。
+ *
+ * <p>作用：拦截 /user/** 请求（登录和店铺状态接口除外），从请求头 authentication
+ * 中解析 JWT，校验通过后把用户 id 写入 BaseContext，供用户端业务使用。</p>
+ *
+ * <p>与管理端拦截器的区别：
+ * <ul>
+ *   <li>请求头名称不同：authentication；</li>
+ *   <li>签名密钥不同：userSecretKey；</li>
+ *   <li>载荷 key 不同：USER_ID。</li>
+ * </ul>
+ * </p>
+ *
+ * <p>注意：校验失败返回 HTTP 401；afterCompletion 中必须清理 ThreadLocal。</p>
  */
 @Component
 @Slf4j

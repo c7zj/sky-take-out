@@ -9,7 +9,21 @@ import java.io.Serializable;
 import java.time.LocalDateTime;
 
 /**
- * 员工
+ * 员工实体，对应数据库 employee 表。
+ *
+ * <p>作用：Mapper 查询和写入的载体，也是 AutoFillAspect 自动填充公共字段的目标对象。
+ * 字段与表列通过 MyBatis 的下划线转驼峰映射自动对应。</p>
+ *
+ * <p>字段说明：
+ * <ul>
+ *   <li>password：保存 MD5 摘要，不是明文；</li>
+ *   <li>status：1 启用 / 0 禁用，对应 StatusConstant；</li>
+ *   <li>createTime / updateTime / createUser / updateUser：由 @AutoFill 切面统一填充。</li>
+ * </ul>
+ * </p>
+ *
+ * <p>注意：该实体包含密码，不能直接作为接口返回值；
+ * 分页和详情统一转换成 EmployeeVO 后再返回。</p>
  */
 @Data
 @Builder

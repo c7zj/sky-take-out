@@ -5,7 +5,21 @@ import lombok.Data;
 import java.io.Serializable;
 
 /**
- * 后端统一返回结果
+ * 后端统一返回结果。
+ *
+ * <p>作用：所有 Controller 统一返回该结构，前端通过 code 判断成功 / 失败：
+ * code = 1 成功，code = 0 为业务失败。业务失败时 HTTP 状态码仍是 200，
+ * 只有未登录或令牌失效由拦截器返回 HTTP 401。</p>
+ *
+ * <p>常用工厂方法：
+ * <ul>
+ *   <li>{@code Result.success()}：操作成功且没有返回数据；</li>
+ *   <li>{@code Result.success(data)}：操作成功并携带数据；</li>
+ *   <li>{@code Result.error(msg)}：业务失败并返回提示语。</li>
+ * </ul>
+ * </p>
+ *
+ * <p>注意：msg 只在失败时使用；成功时保持 null，前端不需要展示。</p>
  */
 @Data
 public class Result<T> implements Serializable {
