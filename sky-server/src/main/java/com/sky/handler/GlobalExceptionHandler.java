@@ -7,6 +7,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
 import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.regex.Matcher;
@@ -24,6 +25,7 @@ import java.util.regex.Pattern;
  *   <li>SQLIntegrityConstraintViolationException / DuplicateKeyException：
  *       唯一索引冲突（如用户名重复），从 “Duplicate entry 'xxx'” 中提取冲突值，
  *       返回 “xxx已存在”；</li>
+ *   <li>MaxUploadSizeExceededException：上传文件超过 Spring 限制，返回友好提示；</li>
  *   <li>其他未处理异常仍交给 Spring Boot 默认机制。</li>
  * </ol>
  * </p>
@@ -64,6 +66,16 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(DuplicateKeyException.class)
     public Result<String> exceptionHandler(DuplicateKeyException ex) {
         return duplicateKeyResult(ex.getMostSpecificCause().getMessage());
+    }
+
+    /**
+     * 上传文件超过 multipart 限制时，Spring 会在进入 Controller 前抛异常，
+     * 这里统一转成业务提示。
+     */
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    public Result<String> exceptionHandler(MaxUploadSizeExceededException ex) {
+        log.error("上传文件过大：{}", ex.getMessage());
+        return Result.error(MessageConstant.UPLOAD_FILE_TOO_LARGE);
     }
 
     private Result<String> duplicateKeyResult(String message) {

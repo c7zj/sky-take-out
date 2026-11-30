@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  菜品 Mapper 的 SQL 映射文件。
+
+  作用：
+  1. pageQuery：菜品分页。left join category 得到 categoryName；
+     name 模糊查询，categoryId / status 精确过滤；
+     排序 update_time desc, id desc，最近修改的排在前面。
+  2. update：动态更新，只更新非空字段，避免 null 覆盖其他字段。
+  3. deleteByIds：按 id 批量删除菜品。
+  4. countOnSaleByIds：删除前统计启售中的菜品数量。
+  5. list：查询启售中的菜品，可按 categoryId 过滤，供套餐选择菜品。
+
+  约定：
+  - namespace 必须是 com.sky.mapper.DishMapper；
+  - pageQuery 的 resultType 是 DishVO，category_name 会自动映射到 categoryName；
+  - PageHelper.startPage 必须在调用 pageQuery 之前执行。
+-->
+<mapper namespace="com.sky.mapper.DishMapper">
+
+    <!-- 菜品分页：关联分类名称，支持名称、分类、状态过滤 -->
+    <select id="pageQuery" resultType="com.sky.vo.DishVO">
+        select d.id,
+               d.name,
+               d.category_id,
+               c.name as category_name,
+               d.price,
+               d.image,
+               d.description,
+               d.status,
+               d.create_time,
+               d.update_time
+        from dish d
+        left join category c on d.category_id = c.id
+        <where>
+            <if test="name != null and name != ''">
+                and d.name like concat('%', #{name}, '%')
+            </if>
+            <if test="categoryId != null">
+                and d.category_id = #{categoryId}
+            </if>
+            <if test="status != null">
+                and d.status = #{status}
+            </if>
+        </where>
+        order by d.update_time desc, d.id desc
+    </select>
+
+    <!-- 动态更新：只更新非空字段 -->
+    <update id="update" parameterType="com.sky.entity.Dish">
+        update dish
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="categoryId != null">category_id = #{categoryId},</if>
+            <if test="price != null">price = #{price},</if>
+            <if test="image != null">image = #{image},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateUser != null">update_user = #{updateUser},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <!-- 按 id 批量删除菜品 -->
+    <delete id="deleteByIds">
+        delete from dish
+        where id in
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <!-- 统计指定菜品中启售中的数量 -->
+    <select id="countOnSaleByIds" resultType="int">
+        select count(*)
+        from dish
+        where status = 1
+          and id in
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+
+    <!-- 查询启售中的菜品，可按分类过滤 -->
+    <select id="list" resultType="com.sky.entity.Dish">
+        select id, name, category_id, price, image, description, status,
+               create_time, update_time, create_user, update_user
+        from dish
+        where status = 1
+        <if test="categoryId != null">
+            and category_id = #{categoryId}
+        </if>
+        order by update_time desc, id desc
+    </select>
+
+</mapper>

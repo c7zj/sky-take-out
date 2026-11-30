@@ -3,6 +3,7 @@ package com.sky.config;
 import com.sky.interceptor.JwtTokenAdminInterceptor;
 import com.sky.interceptor.JwtTokenUserInterceptor;
 import com.sky.json.JacksonObjectMapper;
+import com.sky.properties.UploadProperties;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
@@ -19,6 +20,7 @@ import springfox.documentation.service.ApiInfo;
 import springfox.documentation.spi.DocumentationType;
 import springfox.documentation.spring.web.plugins.Docket;
 
+import java.nio.file.Paths;
 import java.util.List;
 
 /**
@@ -28,7 +30,7 @@ import java.util.List;
  * <ul>
  *   <li>JWT 拦截器：/admin/** 和管理端登录放行规则、/user/** 和用户端登录/店铺状态放行规则；</li>
  *   <li>消息转换器：使用 JacksonObjectMapper 统一日期时间格式；</li>
- *   <li>静态资源：Knife4j 接口文档页面；</li>
+ *   <li>静态资源：Knife4j 接口文档页面、本地上传图片目录；</li>
  *   <li>Swagger 分组：管理端和用户端各一个 Docket。</li>
  * </ul>
  *
@@ -45,6 +47,9 @@ public class WebMvcConfiguration extends WebMvcConfigurationSupport {
 
     @Autowired
     private JwtTokenUserInterceptor jwtTokenUserInterceptor;
+
+    @Autowired
+    private UploadProperties uploadProperties;
 
     /**
      * 注册自定义拦截器
@@ -80,7 +85,10 @@ public class WebMvcConfiguration extends WebMvcConfigurationSupport {
     }
 
     /**
-     * 静态资源映射：Knife4j 接口文档页面
+     * 静态资源映射：Knife4j 接口文档页面 + 本地上传图片目录。
+     * <p>
+     * 上传目录来自 sky.upload.path，CommonController 把文件写到该目录，
+     * 这里把 /uploads/** 映射过去，浏览器才能通过 URL 访问图片。
      */
     @Override
     protected void addResourceHandlers(ResourceHandlerRegistry registry) {
@@ -88,6 +96,14 @@ public class WebMvcConfiguration extends WebMvcConfigurationSupport {
                 .addResourceLocations("classpath:/META-INF/resources/");
         registry.addResourceHandler("/webjars/**")
                 .addResourceLocations("classpath:/META-INF/resources/webjars/");
+
+        String uploadLocation = Paths.get(uploadProperties.getPath())
+                .toAbsolutePath().normalize().toUri().toString();
+        if (!uploadLocation.endsWith("/")) {
+            uploadLocation += "/";
+        }
+        registry.addResourceHandler("/uploads/**")
+                .addResourceLocations(uploadLocation);
     }
 
     /**

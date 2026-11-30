@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  套餐菜品关系 Mapper 的 SQL 映射文件。
+
+  作用：
+  1. insertBatch：批量插入套餐菜品关系；
+  2. deleteBySetmealIds：删除套餐时批量清理关系；
+  3. countByDishIds：菜品删除前检查是否被套餐引用。
+
+  约定：
+  - namespace 必须是 com.sky.mapper.SetmealDishMapper；
+  - name / price 来自 dish 表快照，由 Service 查询后写入；
+  - 批量插入前 Service 会设置 setmealId，并清空可能传入的 id。
+-->
+<mapper namespace="com.sky.mapper.SetmealDishMapper">
+
+    <!-- 批量插入套餐菜品关系 -->
+    <insert id="insertBatch">
+        insert into setmeal_dish (setmeal_id, dish_id, name, price, copies)
+        values
+        <foreach collection="setmealDishes" item="setmealDish" separator=",">
+            (#{setmealDish.setmealId}, #{setmealDish.dishId}, #{setmealDish.name},
+             #{setmealDish.price}, #{setmealDish.copies})
+        </foreach>
+    </insert>
+
+    <!-- 批量删除多个套餐的菜品关系 -->
+    <delete id="deleteBySetmealIds">
+        delete from setmeal_dish
+        where setmeal_id in
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <!-- 统计这些菜品中有多少被套餐引用 -->
+    <select id="countByDishIds" resultType="int">
+        select count(*)
+        from setmeal_dish
+        where dish_id in
+        <foreach collection="dishIds" item="dishId" open="(" separator="," close=")">
+            #{dishId}
+        </foreach>
+    </select>
+
+</mapper>

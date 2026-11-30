@@ -34,6 +34,11 @@ spring:
     pathmatch:
       # knife4j（springfox）在 Spring Boot 2.6+ 下需要此配置
       matching-strategy: ant_path_matcher
+  servlet:
+    multipart:
+      # 菜品/套餐图片上传，前端限制 2M
+      max-file-size: 2MB
+      max-request-size: 2MB
 
 mybatis:
   # mapper 映射文件位置
@@ -51,6 +56,11 @@ logging:
     com.sky.controller: debug
 
 sky:
+  upload:
+    # 本地上传目录，相对于后端启动时的工作目录
+    path: ./uploads/
+    # 图片访问基地址，前端会直接通过该地址加载图片
+    base-url: http://localhost:8080
   jwt:
     # 管理端令牌配置
     admin-secret-key: itcast

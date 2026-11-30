@@ -34,3 +34,6 @@ build/
 
 ### 本机私有配置（数据库密码等，不要提交）###
 sky-server/src/main/resources/application-local.yml
+
+### 本地上传的图片 ###
+uploads/

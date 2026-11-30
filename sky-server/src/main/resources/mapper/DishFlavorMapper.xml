@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  菜品口味 Mapper 的 SQL 映射文件。
+
+  作用：
+  1. insertBatch：批量插入某个菜品的口味；
+  2. deleteByDishIds：删除菜品时批量清理口味。
+
+  约定：
+  - namespace 必须是 com.sky.mapper.DishFlavorMapper；
+  - value 是 JSON 数组字符串，按普通字符串存取；
+  - 批量插入前由 Service 给每条口味设置 dishId，并清空可能传入的 id。
+-->
+<mapper namespace="com.sky.mapper.DishFlavorMapper">
+
+    <!-- 批量插入口味 -->
+    <insert id="insertBatch">
+        insert into dish_flavor (dish_id, name, value)
+        values
+        <foreach collection="flavors" item="flavor" separator=",">
+            (#{flavor.dishId}, #{flavor.name}, #{flavor.value})
+        </foreach>
+    </insert>
+
+    <!-- 批量删除多个菜品的口味 -->
+    <delete id="deleteByDishIds">
+        delete from dish_flavor
+        where dish_id in
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

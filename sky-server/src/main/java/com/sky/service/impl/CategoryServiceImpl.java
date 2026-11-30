@@ -9,6 +9,8 @@ import com.sky.dto.CategoryPageQueryDTO;
 import com.sky.entity.Category;
 import com.sky.exception.BaseException;
 import com.sky.mapper.CategoryMapper;
+import com.sky.mapper.DishMapper;
+import com.sky.mapper.SetmealMapper;
 import com.sky.result.PageResult;
 import com.sky.service.CategoryService;
 import lombok.extern.slf4j.Slf4j;
@@ -27,7 +29,7 @@ import java.util.List;
  * <ol>
  *   <li>新增：名称 / 类型 / 排序校验 -> 同类型下名称查重 -> 默认启用 -> 插入；</li>
  *   <li>分页：规范化 page / pageSize -> PageHelper -> 返回 PageResult；</li>
- *   <li>删除：分类存在性校验 -> 删除（关联菜品 / 套餐校验待后续模块补齐）；</li>
+ *   <li>删除：分类存在性校验 -> 关联菜品 / 套餐校验 -> 删除；</li>
  *   <li>编辑：id / 名称 / 排序校验 -> 名称查重 -> 只更新 name、type、sort；</li>
  *   <li>启用禁用：状态和分类存在性校验 -> 只更新 status；</li>
  *   <li>按类型查询：只返回启用中的分类，供菜品 / 套餐下拉框使用。</li>
@@ -57,6 +59,12 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Autowired
     private CategoryMapper categoryMapper;
+
+    @Autowired
+    private DishMapper dishMapper;
+
+    @Autowired
+    private SetmealMapper setmealMapper;
 
     @Override
     public void save(CategoryDTO categoryDTO) {
@@ -103,13 +111,13 @@ public class CategoryServiceImpl implements CategoryService {
             throw new BaseException(MessageConstant.CATEGORY_NOT_FOUND);
         }
 
-        // TODO 菜品 / 套餐模块完成后补充关联校验：
-        // if (dishMapper.countByCategoryId(id) > 0) {
-        //     throw new BaseException(MessageConstant.CATEGORY_BE_RELATED_BY_DISH);
-        // }
-        // if (setmealMapper.countByCategoryId(id) > 0) {
-        //     throw new BaseException(MessageConstant.CATEGORY_BE_RELATED_BY_SETMEAL);
-        // }
+        // 分类下还有菜品或套餐时不能删除
+        if (dishMapper.countByCategoryId(id) > 0) {
+            throw new BaseException(MessageConstant.CATEGORY_BE_RELATED_BY_DISH);
+        }
+        if (setmealMapper.countByCategoryId(id) > 0) {
+            throw new BaseException(MessageConstant.CATEGORY_BE_RELATED_BY_SETMEAL);
+        }
         categoryMapper.deleteById(id);
         log.info("删除分类成功：id={}", id);
     }
