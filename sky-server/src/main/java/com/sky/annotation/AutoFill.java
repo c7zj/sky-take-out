@@ -24,8 +24,8 @@ import java.lang.annotation.Target;
  * </ul>
  * </p>
  */
-@Target(ElementType.METHOD)
-@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.METHOD) // 元注解：限定该注解可以标注的位置
+@Retention(RetentionPolicy.RUNTIME) // 元注解：限定注解的保留策略
 public @interface AutoFill {
 
     /**

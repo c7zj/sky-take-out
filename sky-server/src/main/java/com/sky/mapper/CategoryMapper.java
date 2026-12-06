@@ -36,16 +36,16 @@ import java.util.List;
  * </ul>
  * </p>
  */
-@Mapper
+@Mapper // MyBatis：为接口生成代理实现类
 public interface CategoryMapper {
 
     /**
      * 新增分类，主键回填到 category.id
      */
-    @AutoFill(OperationType.INSERT)
-    @Options(useGeneratedKeys = true, keyProperty = "id")
+    @AutoFill(OperationType.INSERT) // 自定义注解：insert 前自动填充创建/更新时间与操作人
+    @Options(useGeneratedKeys = true, keyProperty = "id") // MyBatis：设置自增主键回填等选项
     @Insert("insert into category (type, name, sort, status, create_time, update_time, create_user, update_user) " +
-            "values (#{type}, #{name}, #{sort}, #{status}, #{createTime}, #{updateTime}, #{createUser}, #{updateUser})")
+            "values (#{type}, #{name}, #{sort}, #{status}, #{createTime}, #{updateTime}, #{createUser}, #{updateUser})") // MyBatis：注解方式编写插入 SQL
     int insert(Category category);
 
     /**
@@ -57,37 +57,37 @@ public interface CategoryMapper {
      * 根据 id 查询分类基本信息
      */
     @Select("select id, type, name, sort, status, create_time, update_time, create_user, update_user " +
-            "from category where id = #{id}")
+            "from category where id = #{id}") // MyBatis：注解方式编写查询 SQL
     Category getById(Long id);
 
     /**
      * 动态更新分类，SQL 见 CategoryMapper.xml
      */
-    @AutoFill(OperationType.UPDATE)
+    @AutoFill(OperationType.UPDATE) // 自定义注解：update 前自动填充更新时间与操作人
     int update(Category category);
 
     /**
      * 根据 id 删除分类
      */
-    @Delete("delete from category where id = #{id}")
+    @Delete("delete from category where id = #{id}") // MyBatis：注解方式编写删除 SQL
     int deleteById(Long id);
 
     /**
      * 按类型查询启用中的分类，SQL 见 CategoryMapper.xml
      */
-    List<Category> list(@Param("type") Integer type);
+    List<Category> list(@Param("type") Integer type); // MyBatis：给 SQL 中的 #{参数名} 绑定参数名称
 
     /**
      * 统计同一类型下同名分类数量，用于新增时的重名校验
      */
-    @Select("select count(*) from category where type = #{type} and name = #{name}")
-    int countByNameAndType(@Param("name") String name, @Param("type") Integer type);
+    @Select("select count(*) from category where type = #{type} and name = #{name}") // MyBatis：注解方式编写查询 SQL
+    int countByNameAndType(@Param("name") String name, @Param("type") Integer type); // MyBatis：给 SQL 中的 #{参数名} 绑定参数名称
 
     /**
      * 统计同一类型下同名分类数量，排除当前 id，用于编辑时的重名校验
      */
-    @Select("select count(*) from category where type = #{type} and name = #{name} and id != #{id}")
-    int countByNameAndTypeExcludeId(@Param("name") String name,
-                                    @Param("type") Integer type,
-                                    @Param("id") Long id);
+    @Select("select count(*) from category where type = #{type} and name = #{name} and id != #{id}") // MyBatis：注解方式编写查询 SQL
+    int countByNameAndTypeExcludeId(@Param("name") String name, // MyBatis：给 SQL 中的 #{参数名} 绑定参数名称
+                                    @Param("type") Integer type, // MyBatis：给 SQL 中的 #{参数名} 绑定参数名称
+                                    @Param("id") Long id); // MyBatis：给 SQL 中的 #{参数名} 绑定参数名称
 }

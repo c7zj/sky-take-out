@@ -45,8 +45,8 @@ import java.util.List;
  * </ul>
  * </p>
  */
-@Service
-@Slf4j
+@Service // 声明为 Spring 业务层 Bean
+@Slf4j // Lombok：生成 SLF4J 的 log 日志对象
 public class CategoryServiceImpl implements CategoryService {
 
     private static final int DEFAULT_PAGE = 1;
@@ -57,16 +57,16 @@ public class CategoryServiceImpl implements CategoryService {
     private static final int CATEGORY_TYPE_SETMEAL = 2;
     private static final int MAX_NAME_LENGTH = 32;
 
-    @Autowired
+    @Autowired // Spring 容器按类型自动注入依赖 Bean
     private CategoryMapper categoryMapper;
 
-    @Autowired
+    @Autowired // Spring 容器按类型自动注入依赖 Bean
     private DishMapper dishMapper;
 
-    @Autowired
+    @Autowired // Spring 容器按类型自动注入依赖 Bean
     private SetmealMapper setmealMapper;
 
-    @Override
+    @Override // 重写父类 / 接口中的方法
     public void save(CategoryDTO categoryDTO) {
         String name = validateAndNormalizeName(categoryDTO);
         validateType(categoryDTO.getType());
@@ -90,7 +90,7 @@ public class CategoryServiceImpl implements CategoryService {
                 category.getId(), category.getType(), category.getName());
     }
 
-    @Override
+    @Override // 重写父类 / 接口中的方法
     public PageResult pageQuery(CategoryPageQueryDTO categoryPageQueryDTO) {
         int page = categoryPageQueryDTO.getPage() == null || categoryPageQueryDTO.getPage() < 1
                 ? DEFAULT_PAGE : categoryPageQueryDTO.getPage();
@@ -102,7 +102,7 @@ public class CategoryServiceImpl implements CategoryService {
         return new PageResult(pageResult.getTotal(), pageResult.getResult());
     }
 
-    @Override
+    @Override // 重写父类 / 接口中的方法
     public void deleteById(Long id) {
         if (id == null) {
             throw new BaseException(MessageConstant.CATEGORY_ID_REQUIRED);
@@ -122,7 +122,7 @@ public class CategoryServiceImpl implements CategoryService {
         log.info("删除分类成功：id={}", id);
     }
 
-    @Override
+    @Override // 重写父类 / 接口中的方法
     public void update(CategoryDTO categoryDTO) {
         if (categoryDTO == null || categoryDTO.getId() == null) {
             throw new BaseException(MessageConstant.CATEGORY_ID_REQUIRED);
@@ -155,7 +155,7 @@ public class CategoryServiceImpl implements CategoryService {
         log.info("修改分类成功：id={}, name={}", categoryDTO.getId(), name);
     }
 
-    @Override
+    @Override // 重写父类 / 接口中的方法
     public void startOrStop(Integer status, Long id) {
         if (!StatusConstant.ENABLE.equals(status) && !StatusConstant.DISABLE.equals(status)) {
             throw new BaseException(MessageConstant.INVALID_STATUS);
@@ -175,7 +175,7 @@ public class CategoryServiceImpl implements CategoryService {
         log.info("分类状态变更：id={}, status={}", id, status);
     }
 
-    @Override
+    @Override // 重写父类 / 接口中的方法
     public List<Category> list(Integer type) {
         if (type != null) {
             validateType(type);

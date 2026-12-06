@@ -25,36 +25,36 @@ import java.time.LocalDateTime;
  * <p>关键点：这个类故意不包含 password。
  * 实体 Employee 带有 MD5 密码，任何对外接口都应先转成 EmployeeVO。</p>
  */
-@Data
-@ApiModel(description = "员工列表/详情返回的数据格式")
+@Data // Lombok：生成 getter / setter / toString / equals / hashCode
+@ApiModel(description = "员工列表/详情返回的数据格式") // Swagger 文档中的数据模型说明
 public class EmployeeVO implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    @ApiModelProperty("主键值")
+    @ApiModelProperty("主键值") // Swagger 文档中的字段说明
     private Long id;
 
-    @ApiModelProperty("登录账号")
+    @ApiModelProperty("登录账号") // Swagger 文档中的字段说明
     private String username;
 
-    @ApiModelProperty("姓名")
+    @ApiModelProperty("姓名") // Swagger 文档中的字段说明
     private String name;
 
-    @ApiModelProperty("手机号")
+    @ApiModelProperty("手机号") // Swagger 文档中的字段说明
     private String phone;
 
-    @ApiModelProperty("性别 1男 0女")
+    @ApiModelProperty("性别 1男 0女") // Swagger 文档中的字段说明
     private String sex;
 
-    @ApiModelProperty("身份证号")
+    @ApiModelProperty("身份证号") // Swagger 文档中的字段说明
     private String idNumber;
 
-    @ApiModelProperty("状态 1启用 0禁用")
+    @ApiModelProperty("状态 1启用 0禁用") // Swagger 文档中的字段说明
     private Integer status;
 
-    @ApiModelProperty("创建时间")
+    @ApiModelProperty("创建时间") // Swagger 文档中的字段说明
     private LocalDateTime createTime;
 
-    @ApiModelProperty("最后修改时间")
+    @ApiModelProperty("最后修改时间") // Swagger 文档中的字段说明
     private LocalDateTime updateTime;
 }

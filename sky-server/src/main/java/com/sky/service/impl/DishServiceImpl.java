@@ -55,8 +55,8 @@ import java.util.List;
  * </ul>
  * </p>
  */
-@Service
-@Slf4j
+@Service // 声明为 Spring 业务层 Bean
+@Slf4j // Lombok：生成 SLF4J 的 log 日志对象
 public class DishServiceImpl implements DishService {
 
     private static final int DEFAULT_PAGE = 1;
@@ -69,20 +69,20 @@ public class DishServiceImpl implements DishService {
     private static final int DESCRIPTION_MAX_LENGTH = 200;
     private static final BigDecimal MAX_PRICE = new BigDecimal("999999.99");
 
-    @Autowired
+    @Autowired // Spring 容器按类型自动注入依赖 Bean
     private DishMapper dishMapper;
 
-    @Autowired
+    @Autowired // Spring 容器按类型自动注入依赖 Bean
     private DishFlavorMapper dishFlavorMapper;
 
-    @Autowired
+    @Autowired // Spring 容器按类型自动注入依赖 Bean
     private CategoryMapper categoryMapper;
 
-    @Autowired
+    @Autowired // Spring 容器按类型自动注入依赖 Bean
     private SetmealDishMapper setmealDishMapper;
 
-    @Override
-    @Transactional(rollbackFor = Exception.class)
+    @Override // 重写父类 / 接口中的方法
+    @Transactional(rollbackFor = Exception.class) // 事务：方法内数据库操作要么全部成功，要么全部回滚
     public void save(DishDTO dishDTO) {
         validateDish(dishDTO);
 
@@ -98,7 +98,7 @@ public class DishServiceImpl implements DishService {
         log.info("新增菜品成功：id={}, name={}", dish.getId(), dish.getName());
     }
 
-    @Override
+    @Override // 重写父类 / 接口中的方法
     public PageResult pageQuery(DishPageQueryDTO dishPageQueryDTO) {
         int page = dishPageQueryDTO.getPage() == null || dishPageQueryDTO.getPage() < 1
                 ? DEFAULT_PAGE : dishPageQueryDTO.getPage();
@@ -110,8 +110,8 @@ public class DishServiceImpl implements DishService {
         return new PageResult(pageResult.getTotal(), pageResult.getResult());
     }
 
-    @Override
-    @Transactional(rollbackFor = Exception.class)
+    @Override // 重写父类 / 接口中的方法
+    @Transactional(rollbackFor = Exception.class) // 事务：方法内数据库操作要么全部成功，要么全部回滚
     public void deleteBatch(List<Long> ids) {
         if (ids == null || ids.isEmpty()) {
             throw new BaseException(MessageConstant.DISH_IDS_REQUIRED);
@@ -129,7 +129,7 @@ public class DishServiceImpl implements DishService {
         log.info("批量删除菜品成功：ids={}", ids);
     }
 
-    @Override
+    @Override // 重写父类 / 接口中的方法
     public DishVO getById(Long id) {
         if (id == null) {
             throw new BaseException(MessageConstant.DISH_ID_REQUIRED);
@@ -150,8 +150,8 @@ public class DishServiceImpl implements DishService {
         return dishVO;
     }
 
-    @Override
-    @Transactional(rollbackFor = Exception.class)
+    @Override // 重写父类 / 接口中的方法
+    @Transactional(rollbackFor = Exception.class) // 事务：方法内数据库操作要么全部成功，要么全部回滚
     public void update(DishDTO dishDTO) {
         if (dishDTO == null || dishDTO.getId() == null) {
             throw new BaseException(MessageConstant.DISH_ID_REQUIRED);
@@ -171,8 +171,8 @@ public class DishServiceImpl implements DishService {
         log.info("修改菜品成功：id={}, name={}", dishDTO.getId(), dishDTO.getName());
     }
 
-    @Override
-    @Transactional(rollbackFor = Exception.class)
+    @Override // 重写父类 / 接口中的方法
+    @Transactional(rollbackFor = Exception.class) // 事务：方法内数据库操作要么全部成功，要么全部回滚
     public void startOrStop(Integer status, List<Long> ids) {
         if (!StatusConstant.ENABLE.equals(status) && !StatusConstant.DISABLE.equals(status)) {
             throw new BaseException(MessageConstant.INVALID_STATUS);
@@ -196,7 +196,7 @@ public class DishServiceImpl implements DishService {
         log.info("菜品状态变更：ids={}, status={}", ids, status);
     }
 
-    @Override
+    @Override // 重写父类 / 接口中的方法
     public List<Dish> list(Long categoryId) {
         return dishMapper.list(categoryId);
     }

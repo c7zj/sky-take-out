@@ -30,17 +30,17 @@ import javax.servlet.http.HttpServletResponse;
  * </ul>
  * </p>
  */
-@Component
-@Slf4j
+@Component // 声明为 Spring 普通 Bean
+@Slf4j // Lombok：生成 SLF4J 的 log 日志对象
 public class JwtTokenAdminInterceptor implements HandlerInterceptor {
 
-    @Autowired
+    @Autowired // Spring 容器按类型自动注入依赖 Bean
     private JwtProperties jwtProperties;
 
     /**
      * 校验请求头中的管理端令牌，校验通过后把员工 id 放入 ThreadLocal
      */
-    @Override
+    @Override // 重写父类 / 接口中的方法
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
         // 只拦截 Controller 方法，静态资源等直接放行
         if (!(handler instanceof HandlerMethod)) {
@@ -69,7 +69,7 @@ public class JwtTokenAdminInterceptor implements HandlerInterceptor {
     /**
      * 请求结束后清理 ThreadLocal，避免线程复用导致数据串用
      */
-    @Override
+    @Override // 重写父类 / 接口中的方法
     public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler, Exception ex) {
         BaseContext.removeCurrentId();
     }

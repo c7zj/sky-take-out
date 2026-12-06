@@ -24,21 +24,21 @@ import java.io.Serializable;
  * <p>设计决定：该 DTO 不接收 status。新增默认启用，启用/禁用只能走专用接口，
  * 避免前端在编辑表单里随意修改状态。</p>
  */
-@Data
-@ApiModel(description = "分类新增/编辑时传递的数据模型")
+@Data // Lombok：生成 getter / setter / toString / equals / hashCode
+@ApiModel(description = "分类新增/编辑时传递的数据模型") // Swagger 文档中的数据模型说明
 public class CategoryDTO implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    @ApiModelProperty("分类id（编辑时必填）")
+    @ApiModelProperty("分类id（编辑时必填）") // Swagger 文档中的字段说明
     private Long id;
 
-    @ApiModelProperty("类型 1菜品分类 2套餐分类")
+    @ApiModelProperty("类型 1菜品分类 2套餐分类") // Swagger 文档中的字段说明
     private Integer type;
 
-    @ApiModelProperty("分类名称")
+    @ApiModelProperty("分类名称") // Swagger 文档中的字段说明
     private String name;
 
-    @ApiModelProperty("排序，越小越靠前")
+    @ApiModelProperty("排序，越小越靠前") // Swagger 文档中的字段说明
     private Integer sort;
 }

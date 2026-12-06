@@ -21,7 +21,7 @@ import java.io.Serializable;
  *
  * <p>注意：msg 只在失败时使用；成功时保持 null，前端不需要展示。</p>
  */
-@Data
+@Data // Lombok：生成 getter / setter / toString / equals / hashCode
 public class Result<T> implements Serializable {
 
     /** 编码：1 成功，0 及其它数字为失败 */

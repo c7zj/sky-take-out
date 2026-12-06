@@ -27,10 +27,10 @@ import java.time.LocalDateTime;
  * <p>注意：分类没有密码等敏感字段，因此分页和列表接口可以直接返回该实体，
  * 不额外定义 VO；如果后续增加内部字段，再引入 CategoryVO。</p>
  */
-@Data
-@Builder
-@NoArgsConstructor
-@AllArgsConstructor
+@Data // Lombok：生成 getter / setter / toString / equals / hashCode
+@Builder // Lombok：生成链式 Builder 构建器
+@NoArgsConstructor // Lombok：生成无参构造方法
+@AllArgsConstructor // Lombok：生成全参构造方法
 public class Category implements Serializable {
 
     private static final long serialVersionUID = 1L;

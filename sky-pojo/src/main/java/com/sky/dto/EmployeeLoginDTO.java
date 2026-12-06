@@ -21,15 +21,15 @@ import java.io.Serializable;
  * </ul>
  * </p>
  */
-@Data
-@ApiModel(description = "员工登录时传递的数据模型")
+@Data // Lombok：生成 getter / setter / toString / equals / hashCode
+@ApiModel(description = "员工登录时传递的数据模型") // Swagger 文档中的数据模型说明
 public class EmployeeLoginDTO implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    @ApiModelProperty("用户名")
+    @ApiModelProperty("用户名") // Swagger 文档中的字段说明
     private String username;
 
-    @ApiModelProperty("密码")
+    @ApiModelProperty("密码") // Swagger 文档中的字段说明
     private String password;
 }

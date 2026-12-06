@@ -62,8 +62,8 @@ import java.util.Map;
  * </ul>
  * </p>
  */
-@Service
-@Slf4j
+@Service // 声明为 Spring 业务层 Bean
+@Slf4j // Lombok：生成 SLF4J 的 log 日志对象
 public class EmployeeServiceImpl implements EmployeeService {
 
     /** 新员工初始密码 */
@@ -73,13 +73,13 @@ public class EmployeeServiceImpl implements EmployeeService {
     private static final int DEFAULT_PAGE_SIZE = 10;
     private static final int MAX_PAGE_SIZE = 100;
 
-    @Autowired
+    @Autowired // Spring 容器按类型自动注入依赖 Bean
     private EmployeeMapper employeeMapper;
 
-    @Autowired
+    @Autowired // Spring 容器按类型自动注入依赖 Bean
     private JwtProperties jwtProperties;
 
-    @Override
+    @Override // 重写父类 / 接口中的方法
     public EmployeeLoginVO login(EmployeeLoginDTO employeeLoginDTO) {
         String username = employeeLoginDTO.getUsername();
         String password = employeeLoginDTO.getPassword();
@@ -126,7 +126,7 @@ public class EmployeeServiceImpl implements EmployeeService {
                 .build();
     }
 
-    @Override
+    @Override // 重写父类 / 接口中的方法
     public void editPassword(EmployeeEditPasswordDTO employeeEditPasswordDTO) {
         // 1. 基础校验：原始密码必填，新密码格式正确，两次输入一致
         if (employeeEditPasswordDTO == null
@@ -169,7 +169,7 @@ public class EmployeeServiceImpl implements EmployeeService {
         log.info("员工修改密码成功：id={}", currentId);
     }
 
-    @Override
+    @Override // 重写父类 / 接口中的方法
     public void save(EmployeeDTO employeeDTO) {
         validateEmployee(employeeDTO);
 
@@ -188,7 +188,7 @@ public class EmployeeServiceImpl implements EmployeeService {
         log.info("新增员工成功：id={}, username={}", employee.getId(), employee.getUsername());
     }
 
-    @Override
+    @Override // 重写父类 / 接口中的方法
     public PageResult pageQuery(EmployeePageQueryDTO employeePageQueryDTO) {
         int page = employeePageQueryDTO.getPage() == null || employeePageQueryDTO.getPage() < 1
                 ? DEFAULT_PAGE : employeePageQueryDTO.getPage();
@@ -205,7 +205,7 @@ public class EmployeeServiceImpl implements EmployeeService {
         return new PageResult(pageResult.getTotal(), records);
     }
 
-    @Override
+    @Override // 重写父类 / 接口中的方法
     public void startOrStop(Integer status, Long id) {
         if (id == null) {
             throw new BaseException(MessageConstant.EMPLOYEE_ID_REQUIRED);
@@ -229,7 +229,7 @@ public class EmployeeServiceImpl implements EmployeeService {
         log.info("员工状态变更：id={}, status={}", id, status);
     }
 
-    @Override
+    @Override // 重写父类 / 接口中的方法
     public EmployeeVO getById(Long id) {
         Employee employee = employeeMapper.getById(id);
         if (employee == null) {
@@ -238,7 +238,7 @@ public class EmployeeServiceImpl implements EmployeeService {
         return toVO(employee);
     }
 
-    @Override
+    @Override // 重写父类 / 接口中的方法
     public void update(EmployeeDTO employeeDTO) {
         if (employeeDTO.getId() == null) {
             throw new BaseException(MessageConstant.EMPLOYEE_ID_REQUIRED);

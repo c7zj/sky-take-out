@@ -24,24 +24,24 @@ import java.io.Serializable;
  * </ul>
  * </p>
  */
-@Data
-@Builder
-@NoArgsConstructor
-@AllArgsConstructor
-@ApiModel(description = "员工登录返回的数据格式")
+@Data // Lombok：生成 getter / setter / toString / equals / hashCode
+@Builder // Lombok：生成链式 Builder 构建器
+@NoArgsConstructor // Lombok：生成无参构造方法
+@AllArgsConstructor // Lombok：生成全参构造方法
+@ApiModel(description = "员工登录返回的数据格式") // Swagger 文档中的数据模型说明
 public class EmployeeLoginVO implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    @ApiModelProperty("主键值")
+    @ApiModelProperty("主键值") // Swagger 文档中的字段说明
     private Long id;
 
-    @ApiModelProperty("用户名")
+    @ApiModelProperty("用户名") // Swagger 文档中的字段说明
     private String userName;
 
-    @ApiModelProperty("姓名")
+    @ApiModelProperty("姓名") // Swagger 文档中的字段说明
     private String name;
 
-    @ApiModelProperty("jwt 令牌")
+    @ApiModelProperty("jwt 令牌") // Swagger 文档中的字段说明
     private String token;
 }

@@ -44,21 +44,21 @@ import java.util.List;
  *
  * <p>注意：ids / id 参数支持前端用逗号拼接的批量格式，例如 1,2,3。</p>
  */
-@RestController
-@RequestMapping("/admin/setmeal")
-@Api(tags = "套餐相关接口")
-@Slf4j
+@RestController // @Controller + @ResponseBody：方法返回值自动序列化为 JSON
+@RequestMapping("/admin/setmeal") // 请求路径映射：类级别定义统一前缀
+@Api(tags = "套餐相关接口") // Swagger 文档分组（标注在 Controller 上）
+@Slf4j // Lombok：生成 SLF4J 的 log 日志对象
 public class SetmealController {
 
-    @Autowired
+    @Autowired // Spring 容器按类型自动注入依赖 Bean
     private SetmealService setmealService;
 
     /**
      * 新增套餐
      */
-    @PostMapping
-    @ApiOperation("新增套餐")
-    public Result<Void> save(@RequestBody SetmealDTO setmealDTO) {
+    @PostMapping // POST 请求映射（@RequestMapping 的简写）
+    @ApiOperation("新增套餐") // Swagger 文档中的接口说明
+    public Result<Void> save(@RequestBody SetmealDTO setmealDTO) { // 请求体 JSON 转为方法参数对象
         log.info("新增套餐：{}", setmealDTO);
         setmealService.save(setmealDTO);
         return Result.success();
@@ -67,8 +67,8 @@ public class SetmealController {
     /**
      * 套餐分页查询
      */
-    @GetMapping("/page")
-    @ApiOperation("套餐分页查询")
+    @GetMapping("/page") // GET 请求映射（@RequestMapping 的简写）
+    @ApiOperation("套餐分页查询") // Swagger 文档中的接口说明
     public Result<PageResult> page(SetmealPageQueryDTO setmealPageQueryDTO) {
         log.info("套餐分页查询：{}", setmealPageQueryDTO);
         return Result.success(setmealService.pageQuery(setmealPageQueryDTO));
@@ -77,9 +77,9 @@ public class SetmealController {
     /**
      * 批量删除套餐
      */
-    @DeleteMapping
-    @ApiOperation("批量删除套餐")
-    public Result<Void> delete(@RequestParam List<Long> ids) {
+    @DeleteMapping // DELETE 请求映射（@RequestMapping 的简写）
+    @ApiOperation("批量删除套餐") // Swagger 文档中的接口说明
+    public Result<Void> delete(@RequestParam List<Long> ids) { // 从请求参数（查询串 / 表单）中提取参数
         log.info("批量删除套餐：{}", ids);
         setmealService.deleteBatch(ids);
         return Result.success();
@@ -88,9 +88,9 @@ public class SetmealController {
     /**
      * 根据 id 查询套餐详情
      */
-    @GetMapping("/{id}")
-    @ApiOperation("根据id查询套餐")
-    public Result<SetmealVO> getById(@PathVariable Long id) {
+    @GetMapping("/{id}") // GET 请求映射（@RequestMapping 的简写）
+    @ApiOperation("根据id查询套餐") // Swagger 文档中的接口说明
+    public Result<SetmealVO> getById(@PathVariable Long id) { // 从 URL 路径占位符中提取参数
         log.info("根据id查询套餐：{}", id);
         return Result.success(setmealService.getById(id));
     }
@@ -98,9 +98,9 @@ public class SetmealController {
     /**
      * 修改套餐
      */
-    @PutMapping
-    @ApiOperation("修改套餐")
-    public Result<Void> update(@RequestBody SetmealDTO setmealDTO) {
+    @PutMapping // PUT 请求映射（@RequestMapping 的简写）
+    @ApiOperation("修改套餐") // Swagger 文档中的接口说明
+    public Result<Void> update(@RequestBody SetmealDTO setmealDTO) { // 请求体 JSON 转为方法参数对象
         log.info("修改套餐：{}", setmealDTO);
         setmealService.update(setmealDTO);
         return Result.success();
@@ -109,10 +109,10 @@ public class SetmealController {
     /**
      * 批量启售 / 停售
      */
-    @PostMapping("/status/{status}")
-    @ApiOperation("套餐起售停售")
-    public Result<Void> startOrStop(@PathVariable Integer status,
-                                    @RequestParam("id") List<Long> ids) {
+    @PostMapping("/status/{status}") // POST 请求映射（@RequestMapping 的简写）
+    @ApiOperation("套餐起售停售") // Swagger 文档中的接口说明
+    public Result<Void> startOrStop(@PathVariable Integer status, // 从 URL 路径占位符中提取参数
+                                    @RequestParam("id") List<Long> ids) { // 从请求参数（查询串 / 表单）中提取参数
         log.info("套餐状态变更：ids={}, status={}", ids, status);
         setmealService.startOrStop(status, ids);
         return Result.success();
@@ -121,9 +121,9 @@ public class SetmealController {
     /**
      * 查询启售中的套餐，可按分类过滤
      */
-    @GetMapping("/list")
-    @ApiOperation("根据分类查询启售中的套餐")
-    public Result<List<Setmeal>> list(@RequestParam(required = false) Long categoryId) {
+    @GetMapping("/list") // GET 请求映射（@RequestMapping 的简写）
+    @ApiOperation("根据分类查询启售中的套餐") // Swagger 文档中的接口说明
+    public Result<List<Setmeal>> list(@RequestParam(required = false) Long categoryId) { // 从请求参数（查询串 / 表单）中提取参数
         log.info("查询启售中的套餐：categoryId={}", categoryId);
         return Result.success(setmealService.list(categoryId));
     }

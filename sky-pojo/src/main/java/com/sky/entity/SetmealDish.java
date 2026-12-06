@@ -26,10 +26,10 @@ import java.math.BigDecimal;
  * <p>注意：新增/编辑套餐时，后端根据 dishId 重新查询菜品并写入 name/price，
  * 不直接信任前端传来的快照值。</p>
  */
-@Data
-@Builder
-@NoArgsConstructor
-@AllArgsConstructor
+@Data // Lombok：生成 getter / setter / toString / equals / hashCode
+@Builder // Lombok：生成链式 Builder 构建器
+@NoArgsConstructor // Lombok：生成无参构造方法
+@AllArgsConstructor // Lombok：生成全参构造方法
 public class SetmealDish implements Serializable {
 
     private static final long serialVersionUID = 1L;

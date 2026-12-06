@@ -25,10 +25,10 @@ import java.time.LocalDateTime;
  * <p>注意：该实体包含密码，不能直接作为接口返回值；
  * 分页和详情统一转换成 EmployeeVO 后再返回。</p>
  */
-@Data
-@Builder
-@NoArgsConstructor
-@AllArgsConstructor
+@Data // Lombok：生成 getter / setter / toString / equals / hashCode
+@Builder // Lombok：生成链式 Builder 构建器
+@NoArgsConstructor // Lombok：生成无参构造方法
+@AllArgsConstructor // Lombok：生成全参构造方法
 public class Employee implements Serializable {
 
     private static final long serialVersionUID = 1L;

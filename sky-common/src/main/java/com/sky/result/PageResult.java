@@ -21,9 +21,9 @@ import java.util.List;
  * </ul>
  * </p>
  */
-@Data
-@AllArgsConstructor
-@NoArgsConstructor
+@Data // Lombok：生成 getter / setter / toString / equals / hashCode
+@AllArgsConstructor // Lombok：生成全参构造方法
+@NoArgsConstructor // Lombok：生成无参构造方法
 public class PageResult implements Serializable {
 
     /** 总记录数 */

@@ -19,9 +19,9 @@ import org.springframework.stereotype.Component;
  *
  * <p>注意：这是本机开发用的本地存储方案，生产环境应替换为阿里云 OSS 等对象存储。</p>
  */
-@Component
-@ConfigurationProperties(prefix = "sky.upload")
-@Data
+@Component // 声明为 Spring 普通 Bean
+@ConfigurationProperties(prefix = "sky.upload") // 把 application.yml 中 sky.upload 前缀的配置绑定到本类字段
+@Data // Lombok：生成 getter / setter / toString / equals / hashCode
 public class UploadProperties {
 
     /** 本地上传目录 */

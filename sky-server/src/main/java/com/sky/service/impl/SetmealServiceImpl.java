@@ -58,8 +58,8 @@ import java.util.Set;
  * </ul>
  * </p>
  */
-@Service
-@Slf4j
+@Service // 声明为 Spring 业务层 Bean
+@Slf4j // Lombok：生成 SLF4J 的 log 日志对象
 public class SetmealServiceImpl implements SetmealService {
 
     private static final int DEFAULT_PAGE = 1;
@@ -72,20 +72,20 @@ public class SetmealServiceImpl implements SetmealService {
     private static final int DESCRIPTION_MAX_LENGTH = 200;
     private static final BigDecimal MAX_PRICE = new BigDecimal("999999.99");
 
-    @Autowired
+    @Autowired // Spring 容器按类型自动注入依赖 Bean
     private SetmealMapper setmealMapper;
 
-    @Autowired
+    @Autowired // Spring 容器按类型自动注入依赖 Bean
     private SetmealDishMapper setmealDishMapper;
 
-    @Autowired
+    @Autowired // Spring 容器按类型自动注入依赖 Bean
     private CategoryMapper categoryMapper;
 
-    @Autowired
+    @Autowired // Spring 容器按类型自动注入依赖 Bean
     private DishMapper dishMapper;
 
-    @Override
-    @Transactional(rollbackFor = Exception.class)
+    @Override // 重写父类 / 接口中的方法
+    @Transactional(rollbackFor = Exception.class) // 事务：方法内数据库操作要么全部成功，要么全部回滚
     public void save(SetmealDTO setmealDTO) {
         validateSetmeal(setmealDTO);
 
@@ -101,7 +101,7 @@ public class SetmealServiceImpl implements SetmealService {
         log.info("新增套餐成功：id={}, name={}", setmeal.getId(), setmeal.getName());
     }
 
-    @Override
+    @Override // 重写父类 / 接口中的方法
     public PageResult pageQuery(SetmealPageQueryDTO setmealPageQueryDTO) {
         int page = setmealPageQueryDTO.getPage() == null || setmealPageQueryDTO.getPage() < 1
                 ? DEFAULT_PAGE : setmealPageQueryDTO.getPage();
@@ -113,8 +113,8 @@ public class SetmealServiceImpl implements SetmealService {
         return new PageResult(pageResult.getTotal(), pageResult.getResult());
     }
 
-    @Override
-    @Transactional(rollbackFor = Exception.class)
+    @Override // 重写父类 / 接口中的方法
+    @Transactional(rollbackFor = Exception.class) // 事务：方法内数据库操作要么全部成功，要么全部回滚
     public void deleteBatch(List<Long> ids) {
         if (ids == null || ids.isEmpty()) {
             throw new BaseException(MessageConstant.SETMEAL_IDS_REQUIRED);
@@ -129,7 +129,7 @@ public class SetmealServiceImpl implements SetmealService {
         log.info("批量删除套餐成功：ids={}", ids);
     }
 
-    @Override
+    @Override // 重写父类 / 接口中的方法
     public SetmealVO getById(Long id) {
         if (id == null) {
             throw new BaseException(MessageConstant.SETMEAL_ID_REQUIRED);
@@ -149,8 +149,8 @@ public class SetmealServiceImpl implements SetmealService {
         return setmealVO;
     }
 
-    @Override
-    @Transactional(rollbackFor = Exception.class)
+    @Override // 重写父类 / 接口中的方法
+    @Transactional(rollbackFor = Exception.class) // 事务：方法内数据库操作要么全部成功，要么全部回滚
     public void update(SetmealDTO setmealDTO) {
         if (setmealDTO == null || setmealDTO.getId() == null) {
             throw new BaseException(MessageConstant.SETMEAL_ID_REQUIRED);
@@ -170,8 +170,8 @@ public class SetmealServiceImpl implements SetmealService {
         log.info("修改套餐成功：id={}, name={}", setmealDTO.getId(), setmealDTO.getName());
     }
 
-    @Override
-    @Transactional(rollbackFor = Exception.class)
+    @Override // 重写父类 / 接口中的方法
+    @Transactional(rollbackFor = Exception.class) // 事务：方法内数据库操作要么全部成功，要么全部回滚
     public void startOrStop(Integer status, List<Long> ids) {
         if (!StatusConstant.ENABLE.equals(status) && !StatusConstant.DISABLE.equals(status)) {
             throw new BaseException(MessageConstant.INVALID_STATUS);
@@ -205,7 +205,7 @@ public class SetmealServiceImpl implements SetmealService {
         log.info("套餐状态变更：ids={}, status={}", ids, status);
     }
 
-    @Override
+    @Override // 重写父类 / 接口中的方法
     public List<Setmeal> list(Long categoryId) {
         return setmealMapper.list(categoryId);
     }

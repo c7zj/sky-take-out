@@ -27,42 +27,42 @@ import java.util.List;
  * <p>注意：分页查询不会返回 flavors，前端列表页也不需要；
  * 只有 GET /admin/dish/{id} 会填充 flavors。</p>
  */
-@Data
-@ApiModel(description = "菜品列表/详情返回的数据格式")
+@Data // Lombok：生成 getter / setter / toString / equals / hashCode
+@ApiModel(description = "菜品列表/详情返回的数据格式") // Swagger 文档中的数据模型说明
 public class DishVO implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    @ApiModelProperty("主键值")
+    @ApiModelProperty("主键值") // Swagger 文档中的字段说明
     private Long id;
 
-    @ApiModelProperty("菜品名称")
+    @ApiModelProperty("菜品名称") // Swagger 文档中的字段说明
     private String name;
 
-    @ApiModelProperty("菜品分类id")
+    @ApiModelProperty("菜品分类id") // Swagger 文档中的字段说明
     private Long categoryId;
 
-    @ApiModelProperty("菜品分类名称")
+    @ApiModelProperty("菜品分类名称") // Swagger 文档中的字段说明
     private String categoryName;
 
-    @ApiModelProperty("菜品价格")
+    @ApiModelProperty("菜品价格") // Swagger 文档中的字段说明
     private BigDecimal price;
 
-    @ApiModelProperty("图片 URL")
+    @ApiModelProperty("图片 URL") // Swagger 文档中的字段说明
     private String image;
 
-    @ApiModelProperty("描述信息")
+    @ApiModelProperty("描述信息") // Swagger 文档中的字段说明
     private String description;
 
-    @ApiModelProperty("状态 1启售 0停售")
+    @ApiModelProperty("状态 1启售 0停售") // Swagger 文档中的字段说明
     private Integer status;
 
-    @ApiModelProperty("创建时间")
+    @ApiModelProperty("创建时间") // Swagger 文档中的字段说明
     private LocalDateTime createTime;
 
-    @ApiModelProperty("最后修改时间")
+    @ApiModelProperty("最后修改时间") // Swagger 文档中的字段说明
     private LocalDateTime updateTime;
 
-    @ApiModelProperty("口味列表")
+    @ApiModelProperty("口味列表") // Swagger 文档中的字段说明
     private List<DishFlavor> flavors;
 }

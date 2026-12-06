@@ -44,21 +44,21 @@ import java.util.List;
  *
  * <p>注意：ids / id 参数支持前端用逗号拼接的批量格式，例如 1,2,3。</p>
  */
-@RestController
-@RequestMapping("/admin/dish")
-@Api(tags = "菜品相关接口")
-@Slf4j
+@RestController // @Controller + @ResponseBody：方法返回值自动序列化为 JSON
+@RequestMapping("/admin/dish") // 请求路径映射：类级别定义统一前缀
+@Api(tags = "菜品相关接口") // Swagger 文档分组（标注在 Controller 上）
+@Slf4j // Lombok：生成 SLF4J 的 log 日志对象
 public class DishController {
 
-    @Autowired
+    @Autowired // Spring 容器按类型自动注入依赖 Bean
     private DishService dishService;
 
     /**
      * 新增菜品
      */
-    @PostMapping
-    @ApiOperation("新增菜品")
-    public Result<Void> save(@RequestBody DishDTO dishDTO) {
+    @PostMapping // POST 请求映射（@RequestMapping 的简写）
+    @ApiOperation("新增菜品") // Swagger 文档中的接口说明
+    public Result<Void> save(@RequestBody DishDTO dishDTO) { // 请求体 JSON 转为方法参数对象
         log.info("新增菜品：{}", dishDTO);
         dishService.save(dishDTO);
         return Result.success();
@@ -67,8 +67,8 @@ public class DishController {
     /**
      * 菜品分页查询
      */
-    @GetMapping("/page")
-    @ApiOperation("菜品分页查询")
+    @GetMapping("/page") // GET 请求映射（@RequestMapping 的简写）
+    @ApiOperation("菜品分页查询") // Swagger 文档中的接口说明
     public Result<PageResult> page(DishPageQueryDTO dishPageQueryDTO) {
         log.info("菜品分页查询：{}", dishPageQueryDTO);
         return Result.success(dishService.pageQuery(dishPageQueryDTO));
@@ -77,9 +77,9 @@ public class DishController {
     /**
      * 批量删除菜品
      */
-    @DeleteMapping
-    @ApiOperation("批量删除菜品")
-    public Result<Void> delete(@RequestParam List<Long> ids) {
+    @DeleteMapping // DELETE 请求映射（@RequestMapping 的简写）
+    @ApiOperation("批量删除菜品") // Swagger 文档中的接口说明
+    public Result<Void> delete(@RequestParam List<Long> ids) { // 从请求参数（查询串 / 表单）中提取参数
         log.info("批量删除菜品：{}", ids);
         dishService.deleteBatch(ids);
         return Result.success();
@@ -88,9 +88,9 @@ public class DishController {
     /**
      * 根据 id 查询菜品详情
      */
-    @GetMapping("/{id}")
-    @ApiOperation("根据id查询菜品")
-    public Result<DishVO> getById(@PathVariable Long id) {
+    @GetMapping("/{id}") // GET 请求映射（@RequestMapping 的简写）
+    @ApiOperation("根据id查询菜品") // Swagger 文档中的接口说明
+    public Result<DishVO> getById(@PathVariable Long id) { // 从 URL 路径占位符中提取参数
         log.info("根据id查询菜品：{}", id);
         return Result.success(dishService.getById(id));
     }
@@ -98,9 +98,9 @@ public class DishController {
     /**
      * 修改菜品
      */
-    @PutMapping
-    @ApiOperation("修改菜品")
-    public Result<Void> update(@RequestBody DishDTO dishDTO) {
+    @PutMapping // PUT 请求映射（@RequestMapping 的简写）
+    @ApiOperation("修改菜品") // Swagger 文档中的接口说明
+    public Result<Void> update(@RequestBody DishDTO dishDTO) { // 请求体 JSON 转为方法参数对象
         log.info("修改菜品：{}", dishDTO);
         dishService.update(dishDTO);
         return Result.success();
@@ -109,10 +109,10 @@ public class DishController {
     /**
      * 批量启售 / 停售
      */
-    @PostMapping("/status/{status}")
-    @ApiOperation("菜品起售停售")
-    public Result<Void> startOrStop(@PathVariable Integer status,
-                                    @RequestParam("id") List<Long> ids) {
+    @PostMapping("/status/{status}") // POST 请求映射（@RequestMapping 的简写）
+    @ApiOperation("菜品起售停售") // Swagger 文档中的接口说明
+    public Result<Void> startOrStop(@PathVariable Integer status, // 从 URL 路径占位符中提取参数
+                                    @RequestParam("id") List<Long> ids) { // 从请求参数（查询串 / 表单）中提取参数
         log.info("菜品状态变更：ids={}, status={}", ids, status);
         dishService.startOrStop(status, ids);
         return Result.success();
@@ -121,9 +121,9 @@ public class DishController {
     /**
      * 查询启售中的菜品，供套餐添加菜品时选择
      */
-    @GetMapping("/list")
-    @ApiOperation("根据分类查询启售中的菜品")
-    public Result<List<Dish>> list(@RequestParam(required = false) Long categoryId) {
+    @GetMapping("/list") // GET 请求映射（@RequestMapping 的简写）
+    @ApiOperation("根据分类查询启售中的菜品") // Swagger 文档中的接口说明
+    public Result<List<Dish>> list(@RequestParam(required = false) Long categoryId) { // 从请求参数（查询串 / 表单）中提取参数
         log.info("查询启售中的菜品：categoryId={}", categoryId);
         return Result.success(dishService.list(categoryId));
     }

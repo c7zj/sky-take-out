@@ -43,21 +43,21 @@ import java.util.List;
  * <p>注意：/admin/** 已由 JwtTokenAdminInterceptor 统一校验 token，
  * 分类接口不需要单独处理登录态。</p>
  */
-@RestController
-@RequestMapping("/admin/category")
-@Api(tags = "分类相关接口")
-@Slf4j
+@RestController // @Controller + @ResponseBody：方法返回值自动序列化为 JSON
+@RequestMapping("/admin/category") // 请求路径映射：类级别定义统一前缀
+@Api(tags = "分类相关接口") // Swagger 文档分组（标注在 Controller 上）
+@Slf4j // Lombok：生成 SLF4J 的 log 日志对象
 public class CategoryController {
 
-    @Autowired
+    @Autowired // Spring 容器按类型自动注入依赖 Bean
     private CategoryService categoryService;
 
     /**
      * 新增分类
      */
-    @PostMapping
-    @ApiOperation("新增分类")
-    public Result<Void> save(@RequestBody CategoryDTO categoryDTO) {
+    @PostMapping // POST 请求映射（@RequestMapping 的简写）
+    @ApiOperation("新增分类") // Swagger 文档中的接口说明
+    public Result<Void> save(@RequestBody CategoryDTO categoryDTO) { // 请求体 JSON 转为方法参数对象
         log.info("新增分类：{}", categoryDTO);
         categoryService.save(categoryDTO);
         return Result.success();
@@ -66,8 +66,8 @@ public class CategoryController {
     /**
      * 分类分页查询
      */
-    @GetMapping("/page")
-    @ApiOperation("分类分页查询")
+    @GetMapping("/page") // GET 请求映射（@RequestMapping 的简写）
+    @ApiOperation("分类分页查询") // Swagger 文档中的接口说明
     public Result<PageResult> page(CategoryPageQueryDTO categoryPageQueryDTO) {
         log.info("分类分页查询：{}", categoryPageQueryDTO);
         return Result.success(categoryService.pageQuery(categoryPageQueryDTO));
@@ -76,9 +76,9 @@ public class CategoryController {
     /**
      * 删除分类
      */
-    @DeleteMapping
-    @ApiOperation("删除分类")
-    public Result<Void> delete(@RequestParam Long id) {
+    @DeleteMapping // DELETE 请求映射（@RequestMapping 的简写）
+    @ApiOperation("删除分类") // Swagger 文档中的接口说明
+    public Result<Void> delete(@RequestParam Long id) { // 从请求参数（查询串 / 表单）中提取参数
         log.info("删除分类：{}", id);
         categoryService.deleteById(id);
         return Result.success();
@@ -87,9 +87,9 @@ public class CategoryController {
     /**
      * 修改分类
      */
-    @PutMapping
-    @ApiOperation("修改分类")
-    public Result<Void> update(@RequestBody CategoryDTO categoryDTO) {
+    @PutMapping // PUT 请求映射（@RequestMapping 的简写）
+    @ApiOperation("修改分类") // Swagger 文档中的接口说明
+    public Result<Void> update(@RequestBody CategoryDTO categoryDTO) { // 请求体 JSON 转为方法参数对象
         log.info("修改分类：{}", categoryDTO);
         categoryService.update(categoryDTO);
         return Result.success();
@@ -98,9 +98,9 @@ public class CategoryController {
     /**
      * 启用 / 禁用分类
      */
-    @PostMapping("/status/{status}")
-    @ApiOperation("启用禁用分类")
-    public Result<Void> startOrStop(@PathVariable Integer status, @RequestParam Long id) {
+    @PostMapping("/status/{status}") // POST 请求映射（@RequestMapping 的简写）
+    @ApiOperation("启用禁用分类") // Swagger 文档中的接口说明
+    public Result<Void> startOrStop(@PathVariable Integer status, @RequestParam Long id) { // @PathVariable 取 URL 路径变量，@RequestParam 取请求参数
         log.info("分类状态变更：id={}, status={}", id, status);
         categoryService.startOrStop(status, id);
         return Result.success();
@@ -109,9 +109,9 @@ public class CategoryController {
     /**
      * 根据类型查询启用中的分类，供菜品 / 套餐下拉框使用
      */
-    @GetMapping("/list")
-    @ApiOperation("根据类型查询分类")
-    public Result<List<Category>> list(@RequestParam(required = false) Integer type) {
+    @GetMapping("/list") // GET 请求映射（@RequestMapping 的简写）
+    @ApiOperation("根据类型查询分类") // Swagger 文档中的接口说明
+    public Result<List<Category>> list(@RequestParam(required = false) Integer type) { // 从请求参数（查询串 / 表单）中提取参数
         log.info("根据类型查询分类：type={}", type);
         return Result.success(categoryService.list(type));
     }

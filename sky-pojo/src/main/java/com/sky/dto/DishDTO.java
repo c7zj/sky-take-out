@@ -29,33 +29,33 @@ import java.util.List;
  * <p>注意：前端还会提交一个空的 code 字段，后端 DTO 不接收，
  * JacksonObjectMapper 已关闭“未知字段报错”，因此会被安全忽略。</p>
  */
-@Data
-@ApiModel(description = "菜品新增/编辑时传递的数据模型")
+@Data // Lombok：生成 getter / setter / toString / equals / hashCode
+@ApiModel(description = "菜品新增/编辑时传递的数据模型") // Swagger 文档中的数据模型说明
 public class DishDTO implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    @ApiModelProperty("菜品id（编辑时必填）")
+    @ApiModelProperty("菜品id（编辑时必填）") // Swagger 文档中的字段说明
     private Long id;
 
-    @ApiModelProperty("菜品名称")
+    @ApiModelProperty("菜品名称") // Swagger 文档中的字段说明
     private String name;
 
-    @ApiModelProperty("菜品分类id")
+    @ApiModelProperty("菜品分类id") // Swagger 文档中的字段说明
     private Long categoryId;
 
-    @ApiModelProperty("菜品价格")
+    @ApiModelProperty("菜品价格") // Swagger 文档中的字段说明
     private BigDecimal price;
 
-    @ApiModelProperty("图片 URL")
+    @ApiModelProperty("图片 URL") // Swagger 文档中的字段说明
     private String image;
 
-    @ApiModelProperty("描述信息")
+    @ApiModelProperty("描述信息") // Swagger 文档中的字段说明
     private String description;
 
-    @ApiModelProperty("状态 1启售 0停售")
+    @ApiModelProperty("状态 1启售 0停售") // Swagger 文档中的字段说明
     private Integer status;
 
-    @ApiModelProperty("口味列表")
+    @ApiModelProperty("口味列表") // Swagger 文档中的字段说明
     private List<DishFlavor> flavors;
 }

@@ -38,17 +38,17 @@ import java.util.List;
  * 前端 /api/employee/login 经 nginx 改写后是 /admin/employee/login，
  * 所以这里放行的是后者。</p>
  */
-@Configuration
-@Slf4j
+@Configuration // 声明为 Spring 配置类
+@Slf4j // Lombok：生成 SLF4J 的 log 日志对象
 public class WebMvcConfiguration extends WebMvcConfigurationSupport {
 
-    @Autowired
+    @Autowired // Spring 容器按类型自动注入依赖 Bean
     private JwtTokenAdminInterceptor jwtTokenAdminInterceptor;
 
-    @Autowired
+    @Autowired // Spring 容器按类型自动注入依赖 Bean
     private JwtTokenUserInterceptor jwtTokenUserInterceptor;
 
-    @Autowired
+    @Autowired // Spring 容器按类型自动注入依赖 Bean
     private UploadProperties uploadProperties;
 
     /**
@@ -57,7 +57,7 @@ public class WebMvcConfiguration extends WebMvcConfigurationSupport {
      * 注意：这里的放行路径要和实际 Controller 的映射保持一致。
      * 前端 /api/employee/login 经 nginx 转成 /admin/employee/login，所以放行的是后者。
      */
-    @Override
+    @Override // 重写父类 / 接口中的方法
     protected void addInterceptors(InterceptorRegistry registry) {
         log.info("开始注册自定义拦截器...");
 
@@ -75,7 +75,7 @@ public class WebMvcConfiguration extends WebMvcConfigurationSupport {
     /**
      * 扩展消息转换器：使用项目统一的日期时间格式
      */
-    @Override
+    @Override // 重写父类 / 接口中的方法
     protected void extendMessageConverters(List<HttpMessageConverter<?>> converters) {
         log.info("开始扩展消息转换器...");
         MappingJackson2HttpMessageConverter converter = new MappingJackson2HttpMessageConverter();
@@ -90,7 +90,7 @@ public class WebMvcConfiguration extends WebMvcConfigurationSupport {
      * 上传目录来自 sky.upload.path，CommonController 把文件写到该目录，
      * 这里把 /uploads/** 映射过去，浏览器才能通过 URL 访问图片。
      */
-    @Override
+    @Override // 重写父类 / 接口中的方法
     protected void addResourceHandlers(ResourceHandlerRegistry registry) {
         registry.addResourceHandler("/doc.html")
                 .addResourceLocations("classpath:/META-INF/resources/");
@@ -109,7 +109,7 @@ public class WebMvcConfiguration extends WebMvcConfigurationSupport {
     /**
      * 管理端接口文档分组
      */
-    @Bean
+    @Bean // 注册管理端 Swagger 文档 Docket Bean
     public Docket docketAdmin() {
         ApiInfo apiInfo = new ApiInfoBuilder()
                 .title("校园预约自取外卖系统接口文档")
@@ -128,7 +128,7 @@ public class WebMvcConfiguration extends WebMvcConfigurationSupport {
     /**
      * 用户端接口文档分组
      */
-    @Bean
+    @Bean // 注册用户端 Swagger 文档 Docket Bean
     public Docket docketUser() {
         ApiInfo apiInfo = new ApiInfoBuilder()
                 .title("校园预约自取外卖系统接口文档")

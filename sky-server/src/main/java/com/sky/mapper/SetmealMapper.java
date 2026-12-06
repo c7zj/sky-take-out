@@ -37,18 +37,18 @@ import java.util.List;
  * </ul>
  * </p>
  */
-@Mapper
+@Mapper // MyBatis：为接口生成代理实现类
 public interface SetmealMapper {
 
     /**
      * 新增套餐，主键回填到 setmeal.id
      */
-    @AutoFill(OperationType.INSERT)
-    @Options(useGeneratedKeys = true, keyProperty = "id")
+    @AutoFill(OperationType.INSERT) // 自定义注解：insert 前自动填充创建/更新时间与操作人
+    @Options(useGeneratedKeys = true, keyProperty = "id") // MyBatis：设置自增主键回填等选项
     @Insert("insert into setmeal (category_id, name, price, status, description, image, " +
             "create_time, update_time, create_user, update_user) values " +
             "(#{categoryId}, #{name}, #{price}, #{status}, #{description}, #{image}, " +
-            "#{createTime}, #{updateTime}, #{createUser}, #{updateUser})")
+            "#{createTime}, #{updateTime}, #{createUser}, #{updateUser})") // MyBatis：注解方式编写插入 SQL
     int insert(Setmeal setmeal);
 
     /**
@@ -60,33 +60,33 @@ public interface SetmealMapper {
      * 根据 id 查询套餐基本信息
      */
     @Select("select id, category_id, name, price, status, description, image, " +
-            "create_time, update_time, create_user, update_user from setmeal where id = #{id}")
+            "create_time, update_time, create_user, update_user from setmeal where id = #{id}") // MyBatis：注解方式编写查询 SQL
     Setmeal getById(Long id);
 
     /**
      * 动态更新套餐，SQL 见 SetmealMapper.xml
      */
-    @AutoFill(OperationType.UPDATE)
+    @AutoFill(OperationType.UPDATE) // 自定义注解：update 前自动填充更新时间与操作人
     int update(Setmeal setmeal);
 
     /**
      * 根据 id 批量删除套餐，SQL 见 SetmealMapper.xml
      */
-    int deleteByIds(@Param("ids") List<Long> ids);
+    int deleteByIds(@Param("ids") List<Long> ids); // MyBatis：给 SQL 中的 #{参数名} 绑定参数名称
 
     /**
      * 统计指定套餐中启售中的数量，删除前校验用
      */
-    int countOnSaleByIds(@Param("ids") List<Long> ids);
+    int countOnSaleByIds(@Param("ids") List<Long> ids); // MyBatis：给 SQL 中的 #{参数名} 绑定参数名称
 
     /**
      * 统计某分类下的套餐数量，分类删除前校验用
      */
-    @Select("select count(*) from setmeal where category_id = #{categoryId}")
+    @Select("select count(*) from setmeal where category_id = #{categoryId}") // MyBatis：注解方式编写查询 SQL
     int countByCategoryId(Long categoryId);
 
     /**
      * 查询启售中的套餐，可按分类过滤，SQL 见 SetmealMapper.xml
      */
-    List<Setmeal> list(@Param("categoryId") Long categoryId);
+    List<Setmeal> list(@Param("categoryId") Long categoryId); // MyBatis：给 SQL 中的 #{参数名} 绑定参数名称
 }

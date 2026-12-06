@@ -27,27 +27,27 @@ import java.io.Serializable;
  * <p>校验：字段格式校验在 EmployeeServiceImpl.validateEmployee 中完成，
  * 这里不引入 Bean Validation，保持依赖简单。</p>
  */
-@Data
-@ApiModel(description = "员工新增/编辑时传递的数据模型")
+@Data // Lombok：生成 getter / setter / toString / equals / hashCode
+@ApiModel(description = "员工新增/编辑时传递的数据模型") // Swagger 文档中的数据模型说明
 public class EmployeeDTO implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    @ApiModelProperty("员工id（编辑时必填）")
+    @ApiModelProperty("员工id（编辑时必填）") // Swagger 文档中的字段说明
     private Long id;
 
-    @ApiModelProperty("登录账号")
+    @ApiModelProperty("登录账号") // Swagger 文档中的字段说明
     private String username;
 
-    @ApiModelProperty("姓名")
+    @ApiModelProperty("姓名") // Swagger 文档中的字段说明
     private String name;
 
-    @ApiModelProperty("手机号")
+    @ApiModelProperty("手机号") // Swagger 文档中的字段说明
     private String phone;
 
-    @ApiModelProperty("性别 1男 0女")
+    @ApiModelProperty("性别 1男 0女") // Swagger 文档中的字段说明
     private String sex;
 
-    @ApiModelProperty("身份证号")
+    @ApiModelProperty("身份证号") // Swagger 文档中的字段说明
     private String idNumber;
 }

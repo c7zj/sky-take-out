@@ -17,9 +17,9 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
  * <p>启动后默认读取 application.yml，并按 spring.profiles.active
  * 叠加 application-dev.yml、application-local.yml。</p>
  */
-@SpringBootApplication
+@SpringBootApplication // 启动类：开启自动配置并扫描 com.sky 包
 @EnableTransactionManagement // 开启注解方式的事务管理
-@Slf4j
+@Slf4j // Lombok：生成 SLF4J 的 log 日志对象
 public class SkyApplication {
 
     public static void main(String[] args) {

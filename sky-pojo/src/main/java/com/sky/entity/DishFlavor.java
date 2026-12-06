@@ -20,10 +20,10 @@ import java.io.Serializable;
  * <p>注意：dish_flavor 没有公共审计字段；更新菜品口味时采用
  * “先按 dishId 删除旧记录，再批量插入新记录”的方式。</p>
  */
-@Data
-@Builder
-@NoArgsConstructor
-@AllArgsConstructor
+@Data // Lombok：生成 getter / setter / toString / equals / hashCode
+@Builder // Lombok：生成链式 Builder 构建器
+@NoArgsConstructor // Lombok：生成无参构造方法
+@AllArgsConstructor // Lombok：生成全参构造方法
 public class DishFlavor implements Serializable {
 
     private static final long serialVersionUID = 1L;

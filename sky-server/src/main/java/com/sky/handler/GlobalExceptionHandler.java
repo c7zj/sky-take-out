@@ -33,8 +33,8 @@ import java.util.regex.Pattern;
  * <p>注意：业务异常仍返回 HTTP 200，前端靠 code = 0 判断失败；
  * 只有未登录 / 令牌失效才是 HTTP 401。</p>
  */
-@RestControllerAdvice
-@Slf4j
+@RestControllerAdvice // 全局异常处理：统一捕获 Controller 抛出的异常
+@Slf4j // Lombok：生成 SLF4J 的 log 日志对象
 public class GlobalExceptionHandler {
 
     /** 匹配 "Duplicate entry 'admin' for key ..." 中的冲突值 */
@@ -43,7 +43,7 @@ public class GlobalExceptionHandler {
     /**
      * 业务异常：Service 层主动 throw new BaseException("...") 时走这里
      */
-    @ExceptionHandler(BaseException.class)
+    @ExceptionHandler(BaseException.class) // 捕获项目自定义业务异常
     public Result<String> exceptionHandler(BaseException ex) {
         log.error("业务异常：{}", ex.getMessage());
         return Result.error(ex.getMessage());
@@ -52,7 +52,7 @@ public class GlobalExceptionHandler {
     /**
      * 数据库唯一约束冲突（JDBC 原始异常）
      */
-    @ExceptionHandler(SQLIntegrityConstraintViolationException.class)
+    @ExceptionHandler(SQLIntegrityConstraintViolationException.class) // 捕获 SQL 完整性约束冲突的异常
     public Result<String> exceptionHandler(SQLIntegrityConstraintViolationException ex) {
         return duplicateKeyResult(ex.getMessage());
     }
@@ -63,7 +63,7 @@ public class GlobalExceptionHandler {
      * MyBatis-Spring 通常会把 SQLIntegrityConstraintViolationException 包装成
      * DuplicateKeyException，所以两个都要接住。
      */
-    @ExceptionHandler(DuplicateKeyException.class)
+    @ExceptionHandler(DuplicateKeyException.class) // 捕获唯一键冲突（重复数据）的异常
     public Result<String> exceptionHandler(DuplicateKeyException ex) {
         return duplicateKeyResult(ex.getMostSpecificCause().getMessage());
     }
@@ -72,7 +72,7 @@ public class GlobalExceptionHandler {
      * 上传文件超过 multipart 限制时，Spring 会在进入 Controller 前抛异常，
      * 这里统一转成业务提示。
      */
-    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    @ExceptionHandler(MaxUploadSizeExceededException.class) // 捕获上传文件超过大小限制的异常
     public Result<String> exceptionHandler(MaxUploadSizeExceededException ex) {
         log.error("上传文件过大：{}", ex.getMessage());
         return Result.error(MessageConstant.UPLOAD_FILE_TOO_LARGE);

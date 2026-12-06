@@ -23,18 +23,18 @@ import java.io.Serializable;
  * <p>注意：前端打包产物中的字段名是 affirmPassword（不是 confirmPassword），
  * 这里必须保持一致，否则确认密码校验会被绕过。</p>
  */
-@Data
-@ApiModel(description = "员工修改密码时传递的数据模型")
+@Data // Lombok：生成 getter / setter / toString / equals / hashCode
+@ApiModel(description = "员工修改密码时传递的数据模型") // Swagger 文档中的数据模型说明
 public class EmployeeEditPasswordDTO implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    @ApiModelProperty("原始密码")
+    @ApiModelProperty("原始密码") // Swagger 文档中的字段说明
     private String oldPassword;
 
-    @ApiModelProperty("新密码")
+    @ApiModelProperty("新密码") // Swagger 文档中的字段说明
     private String newPassword;
 
-    @ApiModelProperty("确认新密码")
+    @ApiModelProperty("确认新密码") // Swagger 文档中的字段说明
     private String affirmPassword;
 }

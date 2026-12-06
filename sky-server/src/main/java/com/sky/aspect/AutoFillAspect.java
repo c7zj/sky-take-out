@@ -32,20 +32,20 @@ import java.time.LocalDateTime;
  * <p>注意：切入点当前是 com.sky.mapper.*，只匹配该包下的直接方法。
  * 如果以后把 Mapper 拆到子包，需要改成 com.sky.mapper..*。</p>
  */
-@Aspect
-@Component
-@Slf4j
-@SuppressWarnings("unused")
+@Aspect // 声明为 AOP 切面类
+@Component // 声明为 Spring 普通 Bean
+@Slf4j // Lombok：生成 SLF4J 的 log 日志对象
+@SuppressWarnings("unused") // 抑制编译器警告
 public class AutoFillAspect {
 
     /**
      * 切入点：com.sky.mapper 包下带 @AutoFill 注解的方法
      */
-    @Pointcut("execution(* com.sky.mapper.*.*(..)) && @annotation(com.sky.annotation.AutoFill)")
+    @Pointcut("execution(* com.sky.mapper.*.*(..)) && @annotation(com.sky.annotation.AutoFill)") // 定义可复用的切入点表达式
     public void autoFillPointCut() {
     }
 
-    @Before("autoFillPointCut()")
+    @Before("autoFillPointCut()") // 前置通知：在目标方法执行前执行
     public void autoFill(JoinPoint joinPoint) {
         MethodSignature signature = (MethodSignature) joinPoint.getSignature();
         AutoFill autoFill = signature.getMethod().getAnnotation(AutoFill.class);

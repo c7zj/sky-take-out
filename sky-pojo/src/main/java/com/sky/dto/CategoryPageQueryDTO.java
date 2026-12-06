@@ -21,21 +21,21 @@ import java.io.Serializable;
  * </ul>
  * </p>
  */
-@Data
-@ApiModel(description = "分类分页查询参数")
+@Data // Lombok：生成 getter / setter / toString / equals / hashCode
+@ApiModel(description = "分类分页查询参数") // Swagger 文档中的数据模型说明
 public class CategoryPageQueryDTO implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    @ApiModelProperty("页码，默认1")
+    @ApiModelProperty("页码，默认1") // Swagger 文档中的字段说明
     private Integer page;
 
-    @ApiModelProperty("每页条数，默认10")
+    @ApiModelProperty("每页条数，默认10") // Swagger 文档中的字段说明
     private Integer pageSize;
 
-    @ApiModelProperty("分类名称，模糊查询")
+    @ApiModelProperty("分类名称，模糊查询") // Swagger 文档中的字段说明
     private String name;
 
-    @ApiModelProperty("类型 1菜品分类 2套餐分类")
+    @ApiModelProperty("类型 1菜品分类 2套餐分类") // Swagger 文档中的字段说明
     private Integer type;
 }

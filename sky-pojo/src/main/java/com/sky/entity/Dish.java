@@ -27,10 +27,10 @@ import java.time.LocalDateTime;
  *
  * <p>注意：该实体不包含口味和分类名称；接口返回统一使用 DishVO。</p>
  */
-@Data
-@Builder
-@NoArgsConstructor
-@AllArgsConstructor
+@Data // Lombok：生成 getter / setter / toString / equals / hashCode
+@Builder // Lombok：生成链式 Builder 构建器
+@NoArgsConstructor // Lombok：生成无参构造方法
+@AllArgsConstructor // Lombok：生成全参构造方法
 public class Dish implements Serializable {
 
     private static final long serialVersionUID = 1L;

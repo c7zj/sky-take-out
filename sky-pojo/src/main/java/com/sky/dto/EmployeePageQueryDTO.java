@@ -23,18 +23,18 @@ import java.io.Serializable;
  * <p>注意：Service 中会把规范化后的 page/pageSize 传给 PageHelper，
  * 但不会回写到该 DTO；Mapper 只使用 name 条件。</p>
  */
-@Data
-@ApiModel(description = "员工分页查询参数")
+@Data // Lombok：生成 getter / setter / toString / equals / hashCode
+@ApiModel(description = "员工分页查询参数") // Swagger 文档中的数据模型说明
 public class EmployeePageQueryDTO implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    @ApiModelProperty("姓名，模糊查询")
+    @ApiModelProperty("姓名，模糊查询") // Swagger 文档中的字段说明
     private String name;
 
-    @ApiModelProperty("页码，默认1")
+    @ApiModelProperty("页码，默认1") // Swagger 文档中的字段说明
     private Integer page;
 
-    @ApiModelProperty("每页条数，默认10")
+    @ApiModelProperty("每页条数，默认10") // Swagger 文档中的字段说明
     private Integer pageSize;
 }

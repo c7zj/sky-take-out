@@ -25,24 +25,24 @@ import java.io.Serializable;
  * <p>注意：前端未选择售卖状态时会提交空字符串 status=，
  * Spring 会将其转换为 null，因此这里使用 Integer。</p>
  */
-@Data
-@ApiModel(description = "套餐分页查询参数")
+@Data // Lombok：生成 getter / setter / toString / equals / hashCode
+@ApiModel(description = "套餐分页查询参数") // Swagger 文档中的数据模型说明
 public class SetmealPageQueryDTO implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    @ApiModelProperty("页码，默认1")
+    @ApiModelProperty("页码，默认1") // Swagger 文档中的字段说明
     private Integer page;
 
-    @ApiModelProperty("每页条数，默认10")
+    @ApiModelProperty("每页条数，默认10") // Swagger 文档中的字段说明
     private Integer pageSize;
 
-    @ApiModelProperty("套餐名称，模糊查询")
+    @ApiModelProperty("套餐名称，模糊查询") // Swagger 文档中的字段说明
     private String name;
 
-    @ApiModelProperty("套餐分类id")
+    @ApiModelProperty("套餐分类id") // Swagger 文档中的字段说明
     private Long categoryId;
 
-    @ApiModelProperty("状态 1启售 0停售")
+    @ApiModelProperty("状态 1启售 0停售") // Swagger 文档中的字段说明
     private Integer status;
 }

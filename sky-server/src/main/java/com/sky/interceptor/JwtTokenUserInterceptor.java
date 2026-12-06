@@ -30,17 +30,17 @@ import javax.servlet.http.HttpServletResponse;
  *
  * <p>注意：校验失败返回 HTTP 401；afterCompletion 中必须清理 ThreadLocal。</p>
  */
-@Component
-@Slf4j
+@Component // 声明为 Spring 普通 Bean
+@Slf4j // Lombok：生成 SLF4J 的 log 日志对象
 public class JwtTokenUserInterceptor implements HandlerInterceptor {
 
-    @Autowired
+    @Autowired // Spring 容器按类型自动注入依赖 Bean
     private JwtProperties jwtProperties;
 
     /**
      * 校验请求头中的用户端令牌，校验通过后把用户 id 放入 ThreadLocal
      */
-    @Override
+    @Override // 重写父类 / 接口中的方法
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
         // 只拦截 Controller 方法，静态资源等直接放行
         if (!(handler instanceof HandlerMethod)) {
@@ -63,7 +63,7 @@ public class JwtTokenUserInterceptor implements HandlerInterceptor {
         }
     }
 
-    @Override
+    @Override // 重写父类 / 接口中的方法
     public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler, Exception ex) {
         BaseContext.removeCurrentId();
     }

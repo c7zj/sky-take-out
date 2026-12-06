@@ -41,10 +41,10 @@ import java.util.UUID;
  * <p>注意：本地存储仅用于开发联调，生产环境应改用 OSS；
  * 上传接口位于 /admin/** 下，需要携带 token。</p>
  */
-@RestController
-@RequestMapping("/admin/common")
-@Api(tags = "通用接口")
-@Slf4j
+@RestController // @Controller + @ResponseBody：方法返回值自动序列化为 JSON
+@RequestMapping("/admin/common") // 请求路径映射：类级别定义统一前缀
+@Api(tags = "通用接口") // Swagger 文档分组（标注在 Controller 上）
+@Slf4j // Lombok：生成 SLF4J 的 log 日志对象
 public class CommonController {
 
     /** 前端限制 2M，后端保持一致 */
@@ -53,15 +53,15 @@ public class CommonController {
     /** 只允许的图片扩展名 */
     private static final Set<String> ALLOWED_EXTENSIONS = Set.of("jpg", "jpeg", "png");
 
-    @Autowired
+    @Autowired // Spring 容器按类型自动注入依赖 Bean
     private UploadProperties uploadProperties;
 
     /**
      * 上传图片，返回可以直接访问的图片 URL
      */
-    @PostMapping("/upload")
-    @ApiOperation("文件上传")
-    public Result<String> upload(@RequestParam("file") MultipartFile file) {
+    @PostMapping("/upload") // POST 请求映射（@RequestMapping 的简写）
+    @ApiOperation("文件上传") // Swagger 文档中的接口说明
+    public Result<String> upload(@RequestParam("file") MultipartFile file) { // 从请求参数（查询串 / 表单）中提取参数
         if (file == null || file.isEmpty()) {
             throw new BaseException(MessageConstant.UPLOAD_FILE_EMPTY);
         }

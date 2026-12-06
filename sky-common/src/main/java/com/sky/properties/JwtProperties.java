@@ -21,9 +21,9 @@ import org.springframework.stereotype.Component;
  * <p>注意：密钥属于敏感配置，生产环境应放在环境变量或私有配置文件中，
  * 不要提交到公开仓库。</p>
  */
-@Component
-@ConfigurationProperties(prefix = "sky.jwt")
-@Data
+@Component // 声明为 Spring 普通 Bean
+@ConfigurationProperties(prefix = "sky.jwt") // 把 application.yml 中 sky.jwt 前缀的配置绑定到本类字段
+@Data // Lombok：生成 getter / setter / toString / equals / hashCode
 public class JwtProperties {
 
     /** 管理端 JWT 签名密钥 */
